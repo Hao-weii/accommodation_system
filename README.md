@@ -5,7 +5,16 @@
 ![Django REST Framework](https://img.shields.io/badge/DRF-3.16-red.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-共享住宿訂房管理系統是一個全功能的住宿服務平台，提供房東和旅客之間的住宿預訂服務。系統支持用戶註冊、房源發布、預訂管理、評價系統及支付處理等核心功能。
+共享住宿訂房管理系統是一個以 Django 開發的住宿服務平台，提供房東與旅客之間的房源瀏覽、預訂管理、評價互動與支付相關功能。
+
+## 專案簡介
+本專案為課程實作專案，主題為共享住宿訂房管理系統，目標是練習從需求分析、資料庫設計到系統開發的完整流程。  
+專案以 Django 為核心，整合前後端功能與資料庫應用，實作住宿平台中常見的房源管理、訂房流程與使用者互動功能。  
+透過此專案，我實際累積了 Web 系統開發、模組整合與資料庫設計的基礎實作經驗。
+
+## 我在專案中的內容
+本專案為課程小組實作，我主要負責 Django 系統開發與功能整合，另一位組員負責 GCP 部署。  
+在開發過程中，我實作了使用者、房源與訂房相關模組，並累積前後端整合與資料庫應用的基礎開發經驗。
 
 ## 主要功能
 
@@ -27,15 +36,15 @@
   - 針對住宿體驗留下評價與評分
   - 收藏喜愛的房源
 
-## 技術棧 (Tech Stack)
+## 使用技術
 
 | 類別 | 技術 |
 | :--- | :--- |
 | **後端** | Django 5.2, Django REST Framework 3.16 |
 | **資料庫** | MySQL (utf8mb4) |
 | **前端** | HTML5, CSS3, JavaScript, Bootstrap 5, jQuery |
-| **API 與認證**| RESTful API, DRF Token, OAuth2 (`django-oauth-toolkit`), `drf-spectacular` (API 文件) |
-| **設定管理** | `python-dotenv` (透過 `.env` 載入環境變數) |
+| **API 與文件** | RESTful API, drf-spectacular |
+| **設定管理** | python-dotenv（透過 `.env` 載入環境變數） |
 | **其他工具** | Cropper.js, SweetAlert2, Font Awesome |
 
 ## 專案結構
@@ -68,7 +77,7 @@ accommodation_system/
 ### 2. 下載專案
 
 ```bash
-git clone https://github.com/yourusername/accommodation-system.git
+git clone https://github.com/Hao-weii/accommodation_system.git
 cd accommodation_system
 ```
 
@@ -210,10 +219,6 @@ DB_ENGINE=sqlite
 管理指令必須放在 **已註冊於 `INSTALLED_APPS` 的 app** 底下（例如 `properties/management/commands/`），而不是 project package 本身。
 
 > 更詳細的變更記錄請見 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
-
-## 貢獻
-
-歡迎任何形式的貢獻！您可以透過 Fork 本專案、建立新的 Feature Branch、並提交 Pull Request 來參與。
 
 ## 授權 (License)
 
