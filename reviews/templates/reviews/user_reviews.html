@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user.username }}的評論{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ user.username }}的評論</h2>
+        </div>
+        <div class="card-body">
+            {% if reviews %}
+            <div class="list-group">
+                {% for review in reviews %}
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">
+                            <a href="{% url 'reviews:review_detail' pk=review.pk %}">
+                                評論 #{{ review.pk }}
+                            </a>
+                        </h5>
+                        <small class="text-muted">{{ review.created_at|date:"Y-m-d H:i" }}</small>
+                    </div>
+                    <p class="mb-1">{{ review.comment }}</p>
+                    <small>評分：{{ review.rating }}/5</small>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>目前還沒有評論。</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

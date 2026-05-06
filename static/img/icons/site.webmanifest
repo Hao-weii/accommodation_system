@@ -1,0 +1,25 @@
+{
+    "name": "台灣民宿網",
+    "short_name": "民宿網",
+    "icons": [
+        {
+            "src": "/static/img/icons/favicon-16x16.png",
+            "sizes": "16x16",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/img/icons/favicon-32x32.png",
+            "sizes": "32x32",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/img/icons/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+    "theme_color": "#ff385c",
+    "background_color": "#ffffff",
+    "display": "standalone"
+} 

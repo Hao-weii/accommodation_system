@@ -1,0 +1,345 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}編輯房源{% else %}新增房源{% endif %} - 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">{% if form.instance.pk %}編輯房源{% else %}新增房源{% endif %}</h1>
+
+    {% if messages %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">基本資訊</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group mb-3">
+                    <label for="{{ form.title.id_for_label }}">標題</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}
+                    <div class="invalid-feedback d-block">{{ form.title.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="{{ form.description.id_for_label }}">描述</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}
+                    <div class="invalid-feedback d-block">{{ form.description.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.city.id_for_label }}">城市</label>
+                            {{ form.city }}
+                            {% if form.city.errors %}
+                            <div class="invalid-feedback d-block">{{ form.city.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.district.id_for_label }}">區域</label>
+                            {{ form.district }}
+                            {% if form.district.errors %}
+                            <div class="invalid-feedback d-block">{{ form.district.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.address.id_for_label }}">地址</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                            <div class="invalid-feedback d-block">{{ form.address.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.property_type.id_for_label }}">房源類型</label>
+                            {{ form.property_type }}
+                            {% if form.property_type.errors %}
+                            <div class="invalid-feedback d-block">{{ form.property_type.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.bedrooms.id_for_label }}">臥室數</label>
+                            {{ form.bedrooms }}
+                            {% if form.bedrooms.errors %}
+                            <div class="invalid-feedback d-block">{{ form.bedrooms.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.bathrooms.id_for_label }}">衛浴數</label>
+                            {{ form.bathrooms }}
+                            {% if form.bathrooms.errors %}
+                            <div class="invalid-feedback d-block">{{ form.bathrooms.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.size.id_for_label }}">面積（平方公尺）</label>
+                            {{ form.size }}
+                            {% if form.size.errors %}
+                            <div class="invalid-feedback d-block">{{ form.size.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.rental_type.id_for_label }}">出租類型</label>
+                            {{ form.rental_type }}
+                            {% if form.rental_type.errors %}
+                            <div class="invalid-feedback d-block">{{ form.rental_type.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.capacity.id_for_label }}">可容納人數</label>
+                            {{ form.capacity }}
+                            {% if form.capacity.errors %}
+                            <div class="invalid-feedback d-block">{{ form.capacity.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">價格資訊</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.price_per_day.id_for_label }}">每日價格 (NT$)</label>
+                            {{ form.price_per_day }}
+                            {% if form.price_per_day.errors %}
+                            <div class="invalid-feedback d-block">{{ form.price_per_day.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.price_per_month.id_for_label }}">每月價格 (NT$)</label>
+                            {{ form.price_per_month }}
+                            {% if form.price_per_month.errors %}
+                            <div class="invalid-feedback d-block">{{ form.price_per_month.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">入住資訊</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.max_guests.id_for_label }}">最大入住人數</label>
+                            {{ form.max_guests }}
+                            {% if form.max_guests.errors %}
+                            <div class="invalid-feedback d-block">{{ form.max_guests.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.base_guests.id_for_label }}">基礎入住人數</label>
+                            {{ form.base_guests }}
+                            {% if form.base_guests.errors %}
+                            <div class="invalid-feedback d-block">{{ form.base_guests.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group mb-3">
+                            <label for="{{ form.price_per_extra_guest.id_for_label }}">額外客人每晚價格</label>
+                            {{ form.price_per_extra_guest }}
+                            {% if form.price_per_extra_guest.errors %}
+                            <div class="invalid-feedback d-block">{{ form.price_per_extra_guest.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>基本設施</label>
+                    <p class="text-muted small mb-2">勾選您房源提供的基本設施</p>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_wifi }}
+                                <label class="form-check-label" for="{{ form.has_wifi.id_for_label }}">有Wi-Fi</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_kitchen }}
+                                <label class="form-check-label" for="{{ form.has_kitchen.id_for_label }}">有廚房</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_air_conditioning }}
+                                <label class="form-check-label"
+                                    for="{{ form.has_air_conditioning.id_for_label }}">有空調</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_heating }}
+                                <label class="form-check-label" for="{{ form.has_heating.id_for_label }}">有暖氣</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_tv }}
+                                <label class="form-check-label" for="{{ form.has_tv.id_for_label }}">有電視</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_parking }}
+                                <label class="form-check-label" for="{{ form.has_parking.id_for_label }}">有停車位</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ form.has_elevator }}
+                                <label class="form-check-label" for="{{ form.has_elevator.id_for_label }}">有電梯</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Temporarily commented out the Additional Amenities section -->
+                <!--
+                <div class="form-group mb-3">
+                    <label for="{{ form.amenities.id_for_label }}">額外設施</label>
+                    <p class="text-muted small mb-2">選擇您房源提供的額外設施，這些設施將顯示在您的房源頁面上</p>
+
+                    <div class="row">
+                        {% for choice in form.amenities %}
+                        <div class="col-md-3">
+                            <div class="form-check mb-2">
+                                {{ choice.tag }}
+                                <label for="{{ choice.id_for_label }}" class="form-check-label">{{ choice.choice_label }}</label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    {% if form.amenities.errors %}
+                    <div class="invalid-feedback d-block">{{ form.amenities.errors }}</div>
+                    {% endif %}
+                </div>
+                -->
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">狀態</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group mb-3">
+                    <label for="{{ form.status.id_for_label }}">房源狀態</label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                    <div class="invalid-feedback d-block">{{ form.status.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">房源圖片</h5>
+            </div>
+            <div class="card-body">
+                {{ formset.management_form }}
+                {% for image_form in formset %}
+                <div class="image-formset-row mb-3 p-3 border rounded">
+                    <h6>圖片 {{ forloop.counter }}</h6>
+                    {{ image_form.id }} {# Important for formset updates #}
+                    <div class="form-group mb-2">
+                        <label for="{{ image_form.image.id_for_label }}">圖片文件</label>
+                        {{ image_form.image }}
+                        {% if image_form.image.errors %}
+                        <div class="invalid-feedback d-block">{{ image_form.image.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="{{ image_form.caption.id_for_label }}">圖片說明</label>
+                        {{ image_form.caption }}
+                        {% if image_form.caption.errors %}
+                        <div class="invalid-feedback d-block">{{ image_form.caption.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-check mb-2">
+                        {{ image_form.is_primary }}
+                        <label class="form-check-label" for="{{ image_form.is_primary.id_for_label }}">設為主要圖片</label>
+                        {% if image_form.is_primary.errors %}
+                        <div class="invalid-feedback d-block">{{ image_form.is_primary.errors }}</div>
+                        {% endif %}
+                    </div>
+                    {% if image_form.non_field_errors %}
+                    <div class="alert alert-danger p-2 mt-2">
+                        {{ image_form.non_field_errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% if formset.non_form_errors %}
+                <div class="alert alert-danger">
+                    {{ formset.non_form_errors }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">{% if form.instance.pk %}更新{% else %}創建{% endif %}</button>
+            <a href="{% url 'properties:property_list' %}" class="btn btn-secondary">取消</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

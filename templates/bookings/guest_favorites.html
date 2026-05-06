@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>我的收藏</h2>
+    <div class="row">
+        {% for favorite in favorites %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ favorite.property.title }}</h5>
+                    <p class="card-text">
+                        <strong>地址：</strong>{{ favorite.property.address }}<br>
+                        <strong>價格：</strong>{{ favorite.property.price }}<br>
+                    </p>
+                    <a href="{% url 'property_detail' favorite.property.pk %}" class="btn btn-primary">查看詳情</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>您目前沒有任何收藏。</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

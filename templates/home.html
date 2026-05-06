@@ -1,0 +1,440 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}台灣共享住宿系統 - 找到您理想的住宿{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* 首頁特定樣式 */
+    .hero-section {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{% static "img/taipei-night.png" %}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 120px 0;
+        margin-top: -16px;
+    }
+    
+    .search-box {
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .search-box h1 {
+        color: #0d6efd; /* 藍色標題 */
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    
+    /* 搜索框樣式 */
+    .search-form {
+        background-color: #fff;
+        border-radius: 40px;
+        padding: 8px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        margin-top: 20px;
+    }
+    
+    .search-form .form-control {
+        border: none;
+        box-shadow: none;
+        padding: 10px 5px;
+    }
+    
+    .search-form .form-control:focus {
+        box-shadow: none;
+    }
+    
+    .search-form .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 2px;
+        color: #333;
+    }
+    
+    .search-form .input-group-text {
+        background-color: transparent;
+        border: none;
+        color: #0d6efd;
+        padding-left: 0;
+    }
+    
+    .search-form .col {
+        position: relative;
+    }
+    
+    .search-form .col:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 25%;
+        height: 50%;
+        width: 1px;
+        background-color: #dee2e6;
+    }
+    
+    .search-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        transition: all 0.2s;
+    }
+    
+    .search-btn:hover {
+        background-color: #0b5ed7;
+        transform: scale(1.05);
+    }
+    
+    /* 其他標題也改為藍色粗體 */
+    h1, .h1 {
+        color: #0d6efd;
+        font-weight: bold;
+    }
+    
+    .filter-bar {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 30px 0;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .filter-icon {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 10px;
+        background-color: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .filter-item {
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .filter-item:hover {
+        transform: translateY(-3px);
+    }
+    
+    .property-card {
+        transition: all 0.3s;
+        height: 100%;
+    }
+    
+    .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .property-card img {
+        height: 200px;
+        object-fit: cover;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+    
+    .seasonal-section {
+        background-color: #f8f9fa;
+        padding: 60px 0;
+        margin: 40px 0;
+    }
+    
+    .host-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 15px;
+        border: 3px solid white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .footer-section {
+        background-color: #343a40;
+        color: #adb5bd;
+        padding: 60px 0 30px;
+    }
+    
+    .footer-links {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    
+    .footer-links a {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+        color: white;
+    }
+    
+    .social-icons {
+        font-size: 1.5rem;
+    }
+    
+    .social-icons a {
+        color: #adb5bd;
+        margin-right: 15px;
+        transition: color 0.3s;
+    }
+    
+    .social-icons a:hover {
+        color: white;
+    }
+    
+    .rating-stars .star-filled {
+        color: #ffc107; /* 金色星星 */
+    }
+    .rating-stars .star-empty {
+        color: #e0e0e0; /* 灰色星星 */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- 取消原始的 container，使用全寬布局 -->
+<div class="container-fluid p-0">
+    <!-- 英雄區域 -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="search-box text-center">
+                        <h1>在台灣尋找您夢想中的假期住宿</h1>
+                        <p class="text-dark mb-4">探索全台最佳民宿、公寓和度假屋</p>
+                        
+                        <form method="GET" action="{% url 'properties:property_list' %}" class="search-form">
+                            <div class="row align-items-center g-0">
+                                <div class="col">
+                                    <div class="px-3">
+                                        <label class="form-label">目的地</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                            <input type="text" class="form-control" name="location" placeholder="城市或地區" value="{{ request.GET.location }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col">
+                                    <div class="px-3">
+                                        <label class="form-label">入住日期</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                                            <input type="date" class="form-control" name="check_in" value="{{ request.GET.check_in }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col">
+                                    <div class="px-3">
+                                        <label class="form-label">退房日期</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                                            <input type="date" class="form-control" name="check_out" value="{{ request.GET.check_out }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col">
+                                    <div class="px-3">
+                                        <label class="form-label">住客</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-people"></i></span>
+                                            <input type="number" class="form-control" name="guests" placeholder="人數" min="1" value="{{ request.GET.guests|default:1 }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-auto ms-2">
+                                    <button type="submit" class="search-btn" title="搜索">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 熱門住宿區域 -->
+    <section class="container mt-5">
+        <h2 class="mb-4">備受好評的推薦住宿</h2>
+        <div class="row g-4">
+            {% for property in popular_properties %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card property-card h-100 shadow-sm">
+                    <a href="{% url 'properties:property_detail' property.id %}" class="text-decoration-none text-dark">
+                        {% if property.images.all %}
+                            <img src="{{ property.images.first.image.url }}" class="card-img-top" alt="{{ property.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'img/placeholder.jpg' %}" class="card-img-top" alt="Placeholder" style="height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-primary">{{ property.title }}</h5>
+                            <p class="card-text mb-1"><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>{{ property.city }}, {{ property.district }}</small></p>
+                            
+                            <div class="d-flex align-items-center mb-2 rating-stars">
+                                {% if property.num_reviews > 0 and property.avg_rating is not None %}
+                                    {% widthratio property.avg_rating 1 5 as avg_rating_scaled %}{# Scale to 0-5 for stars #}
+                                    {% for i in "12345" %}
+                                        {% if i|add:"0" <= property.avg_rating|floatformat:0 %}
+                                            <i class="fas fa-star star-filled"></i>
+                                        {% else %}
+                                            <i class="far fa-star star-empty"></i> {# Using far for empty star #}
+                                        {% endif %}
+                                    {% endfor %}
+                                    <span class="ms-2 text-muted" style="font-size: 0.9em;">{{ property.avg_rating|floatformat:1 }} ({{ property.num_reviews }}則評價)</span>
+                                {% else %}
+                                    <span class="text-muted" style="font-size: 0.9em;">尚無評價</span>
+                                {% endif %}
+                            </div>
+
+                            <p class="card-text mt-auto"><strong>${{ property.price_per_day|floatformat:0 }}/晚起</strong></p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <p class="mb-0">目前沒有可用的熱門住宿。請稍後再查看！</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'properties:property_list' %}" class="btn btn-outline-primary">查看所有住宿選項 <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- 篩選選項欄 -->
+    <section class="container">
+        <div class="filter-bar">
+            <div class="row justify-content-center">
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-house-door"></i>
+                        </div>
+                        <span>所有類型</span>
+                    </a>
+                </div>
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}?amenity=wifi" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-wifi"></i>
+                        </div>
+                        <span>Wi-Fi</span>
+                    </a>
+                </div>
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}?amenity=kitchen" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-layout-text-window"></i>
+                        </div>
+                        <span>廚房</span>
+                    </a>
+                </div>
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}?amenity=parking" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-car-front"></i>
+                        </div>
+                        <span>停車位</span>
+                    </a>
+                </div>
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}?type=APARTMENT" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <span>公寓</span>
+                    </a>
+                </div>
+                <div class="col-md-2 col-4 mb-3 filter-item">
+                    <a href="{% url 'properties:property_list' %}?type=HOUSE" class="text-decoration-none text-dark">
+                        <div class="filter-icon">
+                            <i class="bi bi-house"></i>
+                        </div>
+                        <span>獨棟房屋</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 季節性推薦區 -->
+    <section class="seasonal-section">
+        <div class="container">
+            <h2 class="text-center mb-5">豐富多彩的住宿體驗</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <!-- <img src="{% static 'img/host1.jpg' %}" alt="房東照片" class="host-avatar"> -->
+                            <h5 class="card-title">全新裝修的市中心公寓</h5>
+                            <p class="card-text">位於市中心的現代化公寓，距離主要景點步行即可到達，享受便捷城市生活。</p>
+                            <a href="{% url 'properties:property_list' %}?location=台北市" class="btn btn-sm btn-outline-secondary">探索台北市住宿</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <!-- <img src="{% static 'img/host2.jpg' %}" alt="房東照片" class="host-avatar"> -->
+                            <h5 class="card-title">海灘附近的度假別墅</h5>
+                            <p class="card-text">在陽光明媚的海灘旁度過您的假期，享受海景和海灘活動，適合家庭和朋友聚會。</p>
+                            <a href="{% url 'properties:property_list' %}?location=高雄市" class="btn btn-sm btn-outline-secondary">探索高雄市住宿</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <!-- <img src="{% static 'img/host3.jpg' %}" alt="房東照片" class="host-avatar"> -->
+                            <h5 class="card-title">山區寧靜小屋</h5>
+                            <p class="card-text">遠離城市喧囂，在山林中放鬆身心，呼吸新鮮空氣，體驗大自然的療癒力量。</p>
+                            <a href="{% url 'properties:property_list' %}?location=南投縣" class="btn btn-sm btn-outline-secondary">探索南投縣住宿</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 設置默認的日期值
+    document.addEventListener('DOMContentLoaded', function() {
+        // 此處為日期設置邏輯
+        // 由於搜索框已經改成純文本輸入，所以我們暫時不設置日期值
+        // 如果需要日期選擇器功能，可以引入相應的JavaScript庫
+    });
+</script>
+{% endblock %}

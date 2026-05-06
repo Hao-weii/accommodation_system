@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">預訂詳情</h3>
+                    <span class="badge {% if booking.status == 'CONFIRMED' %}bg-success{% elif booking.status == 'PENDING' %}bg-warning{% elif booking.status == 'CANCELLED' %}bg-danger{% elif booking.status == 'CHECKED_IN' %}bg-info{% else %}bg-secondary{% endif %}">
+                        {{ booking.get_status_display }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4 class="card-title">{{ booking.rental_property.title }}</h4>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="{% url 'properties:property_detail' booking.rental_property.pk %}" class="btn btn-outline-primary mb-3">查看房源詳情</a>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>預訂信息</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>預訂編號：</strong> {{ booking.booking_number }}</li>
+                                <li><strong>預訂日期：</strong> {{ booking.booking_date|date:"Y-m-d H:i" }}</li>
+                                <li><strong>入住日期：</strong> {{ booking.check_in_date|date:"Y-m-d" }}</li>
+                                <li><strong>退房日期：</strong> {{ booking.check_out_date|date:"Y-m-d" }}</li>
+                                <li><strong>入住天數：</strong> {{ booking.get_days_count }} 晚</li>
+                                <li><strong>入住人數：</strong> {{ booking.guest_count }} 人</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>費用明細</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>房費總額：</strong> NT$ {{ booking.total_price }}</li>
+                                <li><strong>每晚價格：</strong> NT$ {{ booking.rental_property.price_per_day }}</li>
+                                {% if booking.guest_count > booking.rental_property.base_guests %}
+                                <li><strong>額外人數：</strong> {{ booking.guest_count|add:"-1" }} 人</li>
+                                <li><strong>額外人數費用：</strong> NT$ {{ booking.rental_property.price_per_extra_guest }} / 人</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>房源信息</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>房型：</strong> {{ booking.rental_property.get_property_type_display }}</li>
+                                <li><strong>出租類型：</strong> {{ booking.rental_property.get_rental_type_display }}</li>
+                                <li><strong>床位數：</strong> {{ booking.rental_property.bedrooms }} 間 / {{ booking.rental_property.beds }} 張床</li>
+                                <li><strong>衛浴數：</strong> {{ booking.rental_property.bathrooms }}</li>
+                                <li><strong>最多容納：</strong> {{ booking.rental_property.max_guests }} 人</li>
+                                <li><strong>地址：</strong> {{ booking.rental_property.city }} {{ booking.rental_property.district }} {{ booking.rental_property.address }}</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>聯絡信息</h5>
+                            {% if request.user == booking.guest %}
+                            <p><strong>房東姓名：</strong> {{ booking.rental_property.owner.get_full_name|default:booking.rental_property.owner.username }}</p>
+                            <p><strong>房東電話：</strong> {{ booking.rental_property.owner.phone }}</p>
+                            {% elif request.user == booking.rental_property.owner %}
+                            <p><strong>房客姓名：</strong> {{ booking.guest.get_full_name|default:booking.guest.username }}</p>
+                            <p><strong>房客電話：</strong> {{ booking.guest.phone }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if booking.special_requests %}
+                    <div class="mt-4">
+                        <h5>特殊要求</h5>
+                        <p>{{ booking.special_requests }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if booking.host_notes and request.user == booking.rental_property.owner %}
+                    <div class="mt-4">
+                        <h5>房東備註</h5>
+                        <p>{{ booking.host_notes }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 預訂狀態操作按鈕 -->
+            <div class="d-flex gap-2 mb-4">
+                {% if booking.status == 'PENDING' %}
+                    {% if request.user == booking.rental_property.owner %}
+                    <a href="{% url 'bookings:booking_confirm' booking.pk %}" class="btn btn-success">確認預訂</a>
+                    {% endif %}
+                    <a href="{% url 'bookings:booking_cancel' booking.pk %}" class="btn btn-danger">取消預訂</a>
+                {% elif booking.status == 'CONFIRMED' %}
+                    <a href="{% url 'bookings:booking_cancel' booking.pk %}" class="btn btn-danger">取消預訂</a>
+                    {% if request.user == booking.rental_property.owner %}
+                    <a href="{% url 'bookings:check_in' booking.pk %}" class="btn btn-primary">辦理入住</a>
+                    {% endif %}
+                {% elif booking.status == 'CHECKED_IN' %}
+                    {% if request.user == booking.rental_property.owner %}
+                    <a href="{% url 'bookings:check_out' booking.pk %}" class="btn btn-primary">辦理退房</a>
+                    {% endif %}
+                    <a href="{% url 'bookings:extend_stay' booking.pk %}" class="btn btn-info">延長入住</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

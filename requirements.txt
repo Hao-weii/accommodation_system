@@ -1,0 +1,22 @@
+# Django Core & REST API
+Django==5.2.1
+djangorestframework==3.16.0
+mysqlclient==2.2.7
+
+# API Features & Documentation
+django-cors-headers==4.7.0
+django-oauth-toolkit==3.0.1
+django-filter==25.1
+drf-spectacular==0.28.0
+drf-spectacular-sidecar==2025.6.1
+
+# Data Handling & Utilities
+Pillow==11.2.1
+pandas==2.2.3
+SQLAlchemy==2.0.41
+
+# Configuration
+python-dotenv==1.0.1
+
+# Development & Debugging
+django-debug-toolbar==5.2.0

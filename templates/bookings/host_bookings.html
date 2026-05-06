@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}預訂管理 - 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">預訂管理</h1>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>房源</th>
+                    <th>房客</th>
+                    <th>入住日期</th>
+                    <th>退房日期</th>
+                    <th>狀態</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>
+                        <a href="{% url 'properties:property_detail' booking.property.pk %}">
+                            {{ booking.property.title }}
+                        </a>
+                    </td>
+                    <td>{{ booking.guest.username }}</td>
+                    <td>{{ booking.check_in_date }}</td>
+                    <td>{{ booking.check_out_date }}</td>
+                    <td>
+                        <span class="badge {% if booking.status == 'confirmed' %}bg-success
+                                         {% elif booking.status == 'pending' %}bg-warning
+                                         {% elif booking.status == 'cancelled' %}bg-danger
+                                         {% else %}bg-secondary{% endif %}">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'bookings:booking_detail' booking.pk %}" class="btn btn-sm btn-outline-primary">
+                            查看詳情
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        目前沒有預訂記錄。
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

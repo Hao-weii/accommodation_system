@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}上傳房屋狀況圖片{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>上傳房屋狀況圖片</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="images" class="form-label">選擇圖片</label>
+                            <input type="file" class="form-control" id="images" name="images" multiple required>
+                            <div class="form-text">可以一次選擇多張圖片</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">圖片說明（選填）</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">上傳圖片</button>
+                        <a href="{% url 'condition_record_detail' condition_record.pk %}"
+                            class="btn btn-outline-secondary">
+                            返回詳情頁
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>預訂資訊</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>房源：</strong>{{ booking.property.title }}</p>
+                    <p><strong>入住日期：</strong>{{ booking.check_in|date:"Y-m-d" }}</p>
+                    <p><strong>退房日期：</strong>{{ booking.check_out|date:"Y-m-d" }}</p>
+                    <p><strong>房客：</strong>{{ booking.guest.username }}</p>
+                    <p><strong>記錄類型：</strong>{{ condition_record.get_record_type_display }}</p>
+                    <p><strong>記錄時間：</strong>{{ condition_record.created_at|date:"Y-m-d H:i" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

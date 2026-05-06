@@ -1,0 +1,485 @@
+/* 通用樣式 */
+.field-status_badge span,
+.field-role_badge span,
+.field-record_type_badge span {
+    display: inline-block;
+    min-width: 70px;
+    text-align: center;
+}
+
+/* 表格樣式 */
+#changelist table thead th {
+    background: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}
+
+#changelist table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* 表單分組樣式 */
+.module h2,
+.module caption {
+    background: #007bff;
+    color: #fff;
+    font-weight: 500;
+}
+
+.module .description {
+    padding: 5px 10px;
+    background: #e9ecef;
+    border-left: 4px solid #007bff;
+    margin-bottom: 10px;
+}
+
+/* 內聯相關樣式 */
+.inline-group {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.inline-group h2 {
+    background: #e9ecef;
+    color: #495057;
+    padding: 10px;
+    margin: 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.inline-related {
+    margin: 10px;
+}
+
+/* 圖片預覽樣式 */
+.field-image_preview img {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 2px;
+}
+
+/* 狀態標籤樣式 */
+.field-verification_status span,
+.field-damage_status span {
+    font-weight: 500;
+}
+
+/* 價格顯示樣式 */
+.field-price_info span,
+.field-total_price_display span {
+    font-weight: 600;
+}
+
+/* 日期範圍樣式 */
+.field-date_range span {
+    display: inline-block;
+    margin: 2px 0;
+}
+
+/* 預訂編號樣式 */
+.field-booking_id_display span {
+    font-family: monospace;
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid #dee2e6;
+}
+
+/* 操作按鈕樣式 */
+.submit-row input[type="submit"] {
+    border-radius: 4px;
+}
+
+.submit-row input[type="submit"]:not(.default) {
+    background: #6c757d;
+}
+
+.submit-row input[type="submit"].default {
+    background: #007bff;
+}
+
+/* 過濾器樣式 */
+#changelist-filter h2 {
+    background: #007bff;
+    color: #fff;
+}
+
+#changelist-filter li.selected a {
+    color: #007bff;
+}
+
+/* 分頁樣式 */
+.paginator a:link,
+.paginator a:visited {
+    background: #fff;
+    color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+}
+
+.paginator a:hover {
+    background: #007bff;
+    color: #fff;
+}
+
+/* 搜索框樣式 */
+#searchbar {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    padding: 5px 10px;
+}
+
+/* 錯誤訊息樣式 */
+.errornote {
+    background: #dc3545;
+    color: #fff;
+    border-radius: 4px;
+}
+
+/* 成功訊息樣式 */
+.messagelist .success {
+    background: #28a745;
+    color: #fff;
+    border-radius: 4px;
+}
+
+/* 警告訊息樣式 */
+.messagelist .warning {
+    background: #ffc107;
+    color: #000;
+    border-radius: 4px;
+}
+
+/* 資訊訊息樣式 */
+.messagelist .info {
+    background: #17a2b8;
+    color: #fff;
+    border-radius: 4px;
+}
+
+/* 通用樣式 */
+.field-status_badge span,
+.field-record_type_badge span {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* 預訂狀態樣式 */
+.booking-status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.booking-status-pending { background-color: #ffc107; }
+.booking-status-confirmed { background-color: #28a745; }
+.booking-status-checked-in { background-color: #007bff; }
+.booking-status-checked-out { background-color: #6c757d; }
+.booking-status-cancelled { background-color: #dc3545; }
+
+/* 價格顯示樣式 */
+.price-display {
+    color: #28a745;
+    font-weight: 500;
+}
+
+/* 統計卡片樣式 */
+.stats-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.stats-card h4 {
+    color: #6c757d;
+    margin: 0 0 10px 0;
+}
+
+.stats-card .value {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* 表格樣式優化 */
+#changelist table thead th {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+#changelist table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* 操作按鈕樣式 */
+.button, input[type=submit], input[type=button], .submit-row input {
+    background: #007bff;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover {
+    background: #0056b3;
+}
+
+/* 表單分組樣式 */
+.module {
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* .module h2 {
+    background: #f8f9fa;
+    color: #495057;
+    padding: 10px 15px;
+    border-radius: 4px 4px 0 0;
+} */ /* Commented out conflicting rule */
+
+/* 內聯編輯樣式 */
+.inline-group {
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.inline-group h2 {
+    background: #f8f9fa;
+    color: #495057;
+    padding: 10px 15px;
+    border-radius: 4px 4px 0 0;
+}
+
+/* 圖片預覽樣式 */
+.image-preview {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* 過濾器樣式 */
+#changelist-filter {
+    background: #f8f9fa;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+#changelist-filter h2 {
+    color: #495057;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#changelist-filter ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#changelist-filter li {
+    margin: 5px 0;
+}
+
+/* 搜索框樣式 */
+#searchbar {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* 分頁樣式 */
+.paginator {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.paginator a, .paginator span {
+    padding: 5px 10px;
+    margin: 0 2px;
+    border-radius: 3px;
+}
+
+.paginator a {
+    background: white;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.paginator a:hover {
+    background: #e9ecef;
+}
+
+/* Final Attempt (Corrected): Review Dashboard Styles - DARK THEME */
+#review-dashboard-module {
+    margin-bottom: 20px;
+    background-color: #2a2a2a !important; /* Consistent dark background for the whole module */
+    padding: 0 !important; /* Remove padding to allow h2 full width bg */
+    border-radius: 8px !important;
+    border: 1px solid #555 !important;
+    overflow: hidden; /* Ensure background applies correctly with padding removed */
+}
+
+#review-dashboard-module h2 {
+    margin: 0 !important; /* Remove margin */
+    padding: 10px 15px !important; /* Add padding here instead */
+    font-size: 16px !important; /* Slightly smaller title */
+    color: #f1f1f1 !important;
+    background-color: #333 !important; /* Darker header background */
+    border-bottom: 1px solid #555 !important;
+}
+
+.review-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    padding: 15px !important; /* Add padding to the grid container */
+}
+
+.review-stat-card {
+    background-color: #383838 !important; /* Slightly lighter card background */
+    color: #e0e0e0 !important;
+    padding: 15px !important;
+    border-radius: 6px !important; /* Smaller radius for cards */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2) !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-height: 90px !important; /* Adjusted height */
+    border: 1px solid #4a4a4a !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.review-stat-card h4 {
+    margin: 0 0 8px 0 !important;
+    font-size: 12px !important; /* Smaller card title */
+    color: #bbb !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+}
+
+.review-stat-card p.value {
+    font-size: 22px !important; /* Slightly smaller value */
+    font-weight: 600 !important;
+    color: #f5f5f5 !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.review-stat-card p.value span.unit {
+    font-size: 0.6em !important;
+    font-weight: normal !important;
+    color: #bbb !important;
+    margin-left: 2px !important;
+}
+
+/* Specific colors for emphasis (adjusted for dark theme) */
+.review-stat-card.rating-avg p.value {
+    color: #6caddf !important;
+}
+
+.review-stat-card.rating-detail p.value {
+    color: #b19cd9 !important;
+}
+
+.review-stat-card.status-pending p.value {
+    color: #ffcc66 !important;
+}
+
+.review-stat-card.status-approved p.value {
+    color: #77dd77 !important;
+}
+
+.review-stat-card.status-rejected p.value {
+    color: #ff6961 !important;
+}
+
+.review-stat-card.status-hidden p.value {
+    color: #c0c0c0 !important;
+}
+
+.review-stat-card.status-featured p.value {
+    color: #fffacd !important;
+}
+
+/* Remove ALL previous fieldset h2/description styles */
+/*
+body #content-main .change-form .module fieldset h2, 
+body #content-main .change-form .module fieldset div.description,
+.change-form .module > fieldset.aligned > h2,
+.change-form .module > fieldset:not(.aligned) > h2,
+.change-form .module > fieldset.aligned > .description,
+.change-form .module > fieldset:not(.aligned) > .description {
+    all: unset !important;
+    display: none !important; 
+}
+*/
+
+/* --- Final Fieldset Header Styling --- */
+
+/* Style the H2 title part */
+.module > h2, /* General module title */
+.module fieldset > h2 /* Fieldset title */
+{
+    background: #333 !important; /* Force dark background */
+    color: #f1f1f1 !important;    /* Force light text */
+    font-size: 14px !important;
+    font-weight: bold !important; /* Make title bolder */
+    padding: 10px 15px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #555 !important; /* Border below title */
+    border-radius: 0 !important;
+    display: block !important;
+}
+
+/* Style the Description part directly */
+.module .description {
+    background: #333 !important; /* SAME dark background as H2 */
+    color: #ccc !important;     /* Lighter gray text */
+    font-size: 12px !important;
+    padding: 8px 15px 12px 15px !important;
+    margin: 0 0 15px 0 !important; /* Margin below description block */
+    border: none !important;
+    border-top: 1px solid #555 !important; /* Border between title and description */
+    border-radius: 0 !important;
+    display: block !important; /* Ensure block display */
+    width: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    /* Reset properties that might conflict */
+    border-left: none !important;
+}
+
+/* Adjust spacing for form rows below the description */
+.module fieldset .form-row {
+    padding-left: 15px; /* Indent form rows slightly */
+    padding-right: 15px;
+    margin-top: 0; /* Ensure no extra space above first row */
+    border-top: none !important;
+}
+
+/* Ensure review dashboard styles are not affected if they share classes */
+#review-dashboard-module .module > h2 { /* Keep review dashboard styles specific */
+    /* Add review specific styles if needed, or ensure they are separate */
+     border-bottom: 1px solid #555 !important; /* Example */
+}
+#review-dashboard-module .review-dashboard-grid {
+     padding: 15px !important;
+} 

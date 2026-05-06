@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}房客儀表板{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>房客儀表板</h1>
+    <p>歡迎來到房客儀表板！這裡是您的個人空間。</p>
+
+    <!-- 個人信息 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">個人信息</h5>
+        </div>
+        <div class="card-body">
+            <p>姓名: {{ user.username }}</p>
+            <p>電子郵件: {{ user.email }}</p>
+        </div>
+    </div>
+
+    <!-- 最近活動 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">最近活動</h5>
+        </div>
+        <div class="card-body">
+            <ul>
+                <li>預訂記錄：顯示用戶最近的預訂或取消。</li>
+                <li>評論：顯示用戶最近的評論或回覆。</li>
+                <li>瀏覽歷史：顯示用戶最近查看的房源。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">快捷操作</h5>
+        </div>
+        <div class="card-body">
+            <a href="{% url 'properties:property_list' %}" class="btn btn-primary">新增預訂</a>
+            <a href="{% url 'favorites:guest_favorites' %}" class="btn btn-secondary">查看收藏</a>
+            <a href="{% url 'users:edit_profile' %}" class="btn btn-secondary">更新個人資料</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}管理房源圖片 - {{ property.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>管理房源圖片：{{ property.title }}</h1>
+    <p>房源 ID: {{ property.pk }}</p>
+
+    <div class="alert alert-info" role="alert">
+        這裡是管理房源圖片的頁面。您可以在此處添加顯示現有圖片和上傳新圖片的功能。
+    </div>
+
+    <!-- 這裡可以添加顯示圖片列表的代碼 -->
+    <h2>現有圖片</h2>
+    {% if images %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for image in images %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.caption|default:'房源圖片' }}"
+                    style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <p class="card-text">{{ image.caption|default:"-" }}</p>
+                    {% if image.is_primary %}
+                    <span class="badge bg-success">主要圖片</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer">
+                    <form action="{% url 'properties:delete_image' image.pk %}" method="post"
+                        onsubmit="return confirm('確定要刪除這張圖片嗎？');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">刪除</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>此房源目前沒有圖片。</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- 這裡可以添加上傳圖片表單的代碼 -->
+    <h2>上傳新圖片</h2>
+    <p><a href="{% url 'properties:upload_images' property.pk %}" class="btn btn-primary">上傳圖片</a></p>
+
+
+    <a href="{% url 'properties:property_detail' property.pk %}" class="btn btn-secondary mt-3">返回房源詳情</a>
+</div>
+{% endblock %}

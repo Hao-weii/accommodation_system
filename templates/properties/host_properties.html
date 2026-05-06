@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}我的房源 - 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">我的房源</h1>
+
+    <div class="row mb-4">
+        <div class="col">
+            <a href="{% url 'properties:property_create' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> 新增房源
+            </a>
+        </div>
+    </div>
+
+    {% if properties %}
+    <div class="row">
+        {% for property in properties %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if property.images.first %}
+                <img src="{{ property.images.first.image.url }}" class="card-img-top" alt="{{ property.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ property.title }}</h5>
+                    <p class="card-text">{{ property.description|truncatechars:100 }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt"></i> {{ property.location }}
+                        </small>
+                    </p>
+                    <p class="card-text">
+                        <strong>NT${{ property.price }}</strong> / 晚
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'properties:property_edit' property.pk %}" class="btn btn-sm btn-outline-primary">
+                        編輯
+                    </a>
+                    <a href="{% url 'properties:property_detail' property.pk %}"
+                        class="btn btn-sm btn-outline-secondary">
+                        查看詳情
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        您目前還沒有發布任何房源。點擊「新增房源」按鈕開始發布您的第一個房源吧！
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

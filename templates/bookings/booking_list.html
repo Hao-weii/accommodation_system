@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}預訂列表{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>預訂列表</h1>
+
+    {% if bookings %}
+    <div class="list-group">
+        {% for booking in bookings %}
+        <a href="{% url 'bookings:booking_detail' booking.pk %}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">房源: {{ booking.rental_property.title }}</h5>
+                <small>狀態: {{ booking.get_status_display }}</small>
+            </div>
+            <p class="mb-1">入住日期: {{ booking.check_in_date }} | 退房日期: {{ booking.check_out_date }}</p>
+            <small>總價: NT$ {{ booking.total_price }}</small>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>目前沒有任何預訂。</p>
+    {% endif %}
+
+    <a href="{% url 'properties:property_list' %}" class="btn btn-primary mt-3">瀏覽房源</a>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}房屋狀況記錄詳情{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>房屋狀況記錄詳情</h4>
+                </div>
+                <div class="card-body">
+                    <h5>基本資訊</h5>
+                    <p><strong>記錄時間：</strong>{{ condition_record.created_at|date:"Y-m-d H:i" }}</p>
+                    <p><strong>記錄類型：</strong>{{ condition_record.get_record_type_display }}</p>
+                    <p><strong>記錄人：</strong>{{ condition_record.recorded_by.username }}</p>
+
+                    <h5 class="mt-4">描述</h5>
+                    <p>{{ condition_record.description }}</p>
+
+                    <h5 class="mt-4">圖片</h5>
+                    <div class="row">
+                        {% for image in condition_record.images.all %}
+                        <div class="col-md-4 mb-3">
+                            <img src="{{ image.image.url }}" class="img-fluid" alt="房屋狀況圖片">
+                            <p class="text-muted small mt-1">上傳時間：{{ image.created_at|date:"Y-m-d H:i" }}</p>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">暫無圖片</p>
+                        {% endfor %}
+                    </div>
+
+                    {% if request.user == booking.property.host %}
+                    <div class="mt-4">
+                        <a href="{% url 'upload_condition_images' condition_record.pk %}" class="btn btn-primary">
+                            上傳圖片
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4>預訂資訊</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>房源：</strong>{{ booking.property.title }}</p>
+                    <p><strong>入住日期：</strong>{{ booking.check_in|date:"Y-m-d" }}</p>
+                    <p><strong>退房日期：</strong>{{ booking.check_out|date:"Y-m-d" }}</p>
+                    <p><strong>房客：</strong>{{ booking.guest.username }}</p>
+                    <a href="{% url 'booking_detail' booking.pk %}" class="btn btn-outline-primary">
+                        查看預訂詳情
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

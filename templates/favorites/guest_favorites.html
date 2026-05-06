@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>我的收藏</h2>
+    <div class="row">
+        {% for favorite in favorites %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                {% if favorite.property.images.exists %}
+                <img src="{{ favorite.property.images.first.image.url }}" class="card-img-top"
+                    alt="{{ favorite.property.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ favorite.property.title }}</h5>
+                    <p class="card-text">
+                        <strong>位置：</strong>{{ favorite.property.city }} {{ favorite.property.district }}<br>
+                        <strong>類型：</strong>{{ favorite.property.get_property_type_display }}<br>
+                        <strong>價格：</strong>
+                        {% if favorite.property.price_per_day %}
+                        每日 {{ favorite.property.price_per_day }} 元
+                        {% endif %}
+                        {% if favorite.property.price_per_month %}
+                        / 每月 {{ favorite.property.price_per_month }} 元
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'properties:property_detail' favorite.property.pk %}"
+                        class="btn btn-primary">查看詳情</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>您目前沒有任何收藏的房源。</p>
+            <a href="{% url 'properties:property_list' %}" class="btn btn-primary">瀏覽房源</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

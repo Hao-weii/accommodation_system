@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}個人資料 - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+    <div class="row">
+        <!-- 個人資料卡片 -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="用戶頭像" class="avatar mb-3">
+                    {% else %}
+                    <img src="{{ MEDIA_URL }}avatars/@user_image.jpg" alt="預設頭像" class="avatar mb-3">
+                    {% endif %}
+                    <h3 class="card-title">{{ user.username }}</h3>
+                    <p class="text-muted">{{ user.get_role_display }}</p>
+                    <a href="{% url 'users:edit_profile' %}" class="btn btn-primary">編輯資料</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 詳細資訊 -->
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>基本資訊</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">電子郵件</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            {{ user.email }}
+                            {% if not user.is_verified %}
+                            <span class="badge bg-warning">未驗證</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">電話號碼</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            {{ user.phone|default:"尚未設置" }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">地址</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            {{ user.address|default:"尚未設置" }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-3">
+                            <h6 class="mb-0">註冊時間</h6>
+                        </div>
+                        <div class="col-sm-9 text-secondary">
+                            {{ user.date_joined|date:"Y-m-d H:i" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 根據用戶角色顯示不同內容 -->
+            {% if user.role == 'HOST' %}
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4>我的房源</h4>
+                    <a href="{% url 'properties:property_create' %}" class="btn btn-primary btn-sm">新增房源</a>
+                </div>
+                <div class="card-body">
+                    {% if properties %}
+                    <div class="row">
+                        {% for property in properties %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <img src="{{ property.images.first.image.url|default:'/static/images/default-property.jpg' }}"
+                                    class="card-img-top" alt="{{ property.title }}">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ property.title }}</h5>
+                                    <p class="card-text text-muted">{{ property.get_status_display }}</p>
+                                    <a href="{% url 'properties:property_detail' property.id %}"
+                                        class="btn btn-outline-primary btn-sm">查看詳情</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-center text-muted">您還沒有發布任何房源</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="card">
+                <div class="card-header">
+                    <h4>我的預訂</h4>
+                </div>
+                <div class="card-body">
+                    {% if bookings %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>房源</th>
+                                    <th>入住日期</th>
+                                    <th>退房日期</th>
+                                    <th>狀態</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in bookings %}
+                                <tr>
+                                    <td>{{ booking.rental_property.title }}</td>
+                                    <td>{{ booking.check_in_date }}</td>
+                                    <td>{{ booking.check_out_date }}</td>
+                                    <td><span class="badge bg-{{ booking.status|lower }}">{{ booking.get_status_display
+                                            }}</span></td>
+                                    <td>
+                                        <a href="{% url 'bookings:booking_detail' booking.id %}"
+                                            class="btn btn-outline-primary btn-sm">詳情</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-center text-muted">您還沒有任何預訂記錄</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

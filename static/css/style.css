@@ -1,0 +1,179 @@
+/* 全局樣式 */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* 導航欄樣式 */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* 表單樣式 */
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* 卡片樣式 */
+.card {
+    transition: transform 0.2s;
+    margin-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    filter: brightness(90%);
+}
+
+/* 頭像樣式 */
+.avatar,
+img[src*="avatar"],
+img[alt*="頭像"],
+img[alt*="Avatar"],
+#current-avatar,
+.user-avatar,
+.avatar-image,
+img[src*="avatars"],
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 3px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 調整不同尺寸的頭像 */
+.avatar-sm,
+.user-avatar-sm {
+    width: 50px !important;
+    height: 50px !important;
+    border-width: 2px;
+}
+
+.avatar-lg,
+.user-avatar-lg {
+    width: 200px !important;
+    height: 200px !important;
+}
+
+/* 房源列表樣式 */
+.property-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.property-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* 評價星級樣式 */
+.rating {
+    color: var(--warning-color);
+}
+
+/* 個人資料頁面樣式 */
+.profile-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.profile-info h6 {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+.profile-info .text-secondary {
+    color: #495057;
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-info .col-sm-3 {
+        margin-bottom: 10px;
+    }
+}
+
+/* 動畫效果 */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 下拉選單樣式修正 */
+.dropdown-menu {
+    min-width: 160px;
+    width: auto !important;
+    white-space: nowrap;
+    overflow: visible;
+    z-index: 1050;
+    right: 0;
+    left: auto !important;
+}
+
+.dropdown-menu .dropdown-item {
+    padding: 0.5rem 1rem;
+    clear: both;
+    text-align: left;
+}
+
+/* 確保使用者下拉選單位置正確 */
+.dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+} 

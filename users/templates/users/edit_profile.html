@@ -1,0 +1,1727 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}編輯個人資料 - 訂房管理系統{% endblock %}
+
+{% block extra_head %}
+<!-- jQuery (必須在Bootstrap和Cropper.js之前加載) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Cropper.js CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+<!-- SweetAlert2 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<style>
+  /* 全局頭像圓形樣式 */
+  .avatar-image, 
+  img[alt*="頭像"],
+  #current-avatar, 
+  .user-avatar {
+    border-radius: 50% !important;
+    object-fit: cover;
+    aspect-ratio: 1/1;
+  }
+
+  /* 個人資料頁面樣式 */
+  .profile-section {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 25px;
+    margin-bottom: 25px;
+    height: 100%;
+  }
+
+  .section-title {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* 頭像容器樣式 */
+  .avatar-container {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  #current-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+  }
+
+  /* 側邊欄樣式 */
+  .sidebar {
+    position: sticky;
+    top: 20px;
+  }
+
+  .profile-menu {
+    margin-bottom: 20px;
+  }
+
+  .profile-menu .list-group-item {
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .profile-menu .list-group-item:hover,
+  .profile-menu .list-group-item.active {
+    border-left-color: #007bff;
+    background-color: rgba(0, 123, 255, 0.05);
+  }
+
+  .profile-menu .list-group-item i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+  }
+
+  /* 表單樣式 */
+  .form-section {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    padding: 30px;
+  }
+
+  .form-label {
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    border-radius: 5px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.25rem rgba(0,123,255,.25);
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    padding: 10px 20px;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+  }
+
+  .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+  }
+
+  .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+  }
+
+  .error-message {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+  /* 裁剪相關樣式 */
+  .img-upload-container {
+    position: relative;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border: 2px dashed #ddd;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  /* 確保裁剪器在模態框內正確顯示 */
+  .cropper-container {
+    z-index: 1060 !important;
+    background: #f8f9fa;
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: visible !important;
+  }
+  
+  /* 確保裁剪控制點可見且明顯 */
+  .cropper-point {
+    background-color: #39f !important;
+    width: 12px !important;
+    height: 12px !important;
+    opacity: 1 !important;
+  }
+  
+  .cropper-line {
+    background-color: #39f !important;
+    opacity: 0.8 !important;
+  }
+  
+  /* 確保裁剪框可見 */
+  .cropper-crop-box {
+    border: 2px solid #39f !important;
+  }
+  
+  /* 增強裁剪框的網格線 */
+  .cropper-dashed {
+    border: 2px dashed rgba(13, 110, 253, 0.5) !important;
+  }
+  
+  /* 增強裁剪框的控制點 */
+  .cropper-point.point-e,
+  .cropper-point.point-n,
+  .cropper-point.point-w,
+  .cropper-point.point-s,
+  .cropper-point.point-ne,
+  .cropper-point.point-nw,
+  .cropper-point.point-sw,
+  .cropper-point.point-se {
+    width: 12px !important;
+    height: 12px !important;
+    background-color: #0d6efd !important;
+    opacity: 1 !important;
+  }
+  
+  /* 特別突出裁剪框的角點 */
+  .cropper-point.point-se {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background-color: #0d6efd !important;
+    border: 2px solid white !important;
+    opacity: 1 !important;
+  }
+  
+  /* 修復可能的CSS衝突 */
+  .modal-content {
+    position: relative;
+    overflow: visible;
+  }
+  
+  .modal-body {
+    overflow: visible !important;
+  }
+  
+  /* 避免圖片容器CSS衝突 */
+  .img-container {
+    max-height: 80vh;
+    overflow: visible !important;
+  }
+  
+  .img-upload-container:hover {
+    border-color: #007bff;
+  }
+  
+  .img-upload-container input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  
+  .img-upload-placeholder {
+    padding: 30px 0;
+  }
+  
+  .img-upload-placeholder i {
+    font-size: 48px;
+    color: #adb5bd;
+    margin-bottom: 15px;
+  }
+  
+  .preview-wrapper {
+    padding: 20px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+  }
+  
+  .preview-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #495057;
+  }
+  
+  .preview-container {
+    text-align: center;
+  }
+  
+  #avatar-preview {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    margin: 0 auto;
+    border-radius: 50% !important;
+  }
+  
+  #avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50% !important;
+  }
+  
+  .avatar-filter-group {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+  
+  .filter-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #495057;
+  }
+  
+  .filter-btn {
+    margin: 0 5px 10px 0;
+    font-size: 12px;
+    border-radius: 50px;
+    padding: 6px 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  
+  .filter-btn.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    box-shadow: 0 2px 6px rgba(0,123,255,0.3);
+  }
+
+  .progress-wrapper {
+    margin-top: 20px;
+    display: none;
+  }
+  
+  .progress {
+    height: 8px;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  
+  .progress-bar {
+    background-color: #007bff;
+    background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+  }
+  
+  /* 上傳按鈕樣式 */
+  .btn-upload {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-upload:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+  }
+  
+  .btn-upload:disabled {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+  
+  .validation-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  /* 濾鏡效果 */
+  .filter-grayscale {
+    filter: grayscale(1);
+  }
+
+  .filter-sepia {
+    filter: sepia(0.7);
+  }
+
+  .filter-saturate {
+    filter: saturate(2);
+  }
+
+  .filter-blur {
+    filter: blur(1px);
+  }
+
+  /* 用戶信息區塊樣式 */
+  .user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .user-info-text {
+    margin-left: 20px;
+  }
+
+  .user-name {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .user-since {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .user-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 5px;
+  }
+
+  .badge-host {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .badge-guest {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  .badge-verified {
+    background-color: #6f42c1;
+    color: white;
+  }
+  
+  /* 修復模態框樣式 */
+  .modal-backdrop {
+    z-index: 1050 !important;
+  }
+  
+  .modal {
+    z-index: 1051 !important;
+  }
+  
+  .modal-dialog-centered {
+    display: flex;
+    align-items: center;
+    min-height: calc(100% - 1rem);
+  }
+  
+  .modal-content {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .modal-header {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 1rem 1.5rem;
+  }
+  
+  .modal-footer {
+    border-top: 1px solid #f0f0f0;
+    padding: 1rem 1.5rem;
+  }
+  
+  .modal-body {
+    padding: 1.5rem;
+  }
+  
+  .btn-close:focus {
+    box-shadow: none;
+    outline: none;
+  }
+
+  /* 優化頭像上傳和剪裁樣式 */
+  #cropper-container {
+    max-height: 400px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+  }
+  
+  /* 優化剪裁框樣式 */
+  .cropper-view-box {
+    outline: 1px dashed #fff;
+    outline-color: rgba(255, 255, 255, 0.75);
+    border-radius: 0 !important;
+  }
+  
+  .cropper-face {
+    background-color: inherit !important;
+  }
+  
+  /* 預覽框樣式 */
+  #preview-box {
+    overflow: hidden;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border: 2px solid #dee2e6;
+    border-radius: 50% !important;
+    background-color: #fff;
+  }
+  
+  /* 濾鏡按鈕樣式 */
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  
+  .filter-buttons .btn {
+    flex: 1 0 auto;
+    min-width: 80px;
+  }
+  
+  .filter-buttons .btn.active {
+    background-color: #0d6efd;
+    color: white;
+  }
+  
+  /* 上傳進度條樣式 */
+  .upload-progress-container {
+    margin-top: 15px;
+  }
+  
+  .progress {
+    height: 10px;
+    border-radius: 5px;
+  }
+  
+  /* 模態框樣式調整 */
+  .modal-header {
+    border-bottom: 1px solid #dee2e6;
+  }
+  
+  .modal-footer {
+    border-top: 1px solid #dee2e6;
+  }
+
+  /* 個人資料表單樣式 */
+  .profile-form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* 頭像區域樣式 */
+  .avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+  
+  .avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .avatar-container:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .avatar-container:hover .avatar-overlay {
+    opacity: 1;
+  }
+  
+  /* 剪裁相關樣式 */
+  #cropper-container {
+    max-height: 500px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  
+  /* 美化剪裁視圖框 */
+  .cropper-view-box {
+    outline: 2px solid #0d6efd !important;
+    outline-color: rgba(13, 110, 253, 0.75) !important;
+  }
+  
+  /* 美化剪裁框邊緣和角落點 */
+  .cropper-line, .cropper-point {
+    background-color: #0d6efd !important;
+  }
+  
+  /* 剪裁點加強顯示 */
+  .cropper-point {
+    width: 8px !important;
+    height: 8px !important;
+    opacity: 0.8 !important;
+  }
+  
+  /* 預覽框樣式 */
+  #preview-box {
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid #0d6efd;
+    margin: 0 auto 15px;
+    background-color: #e9ecef;
+  }
+  
+  /* 濾鏡按鈕樣式 */
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    transition: all 0.2s ease;
+  }
+  
+  .filter-btn.active {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+  
+  /* 上傳進度條樣式 */
+  #upload-progress-container {
+    margin: 15px 0;
+    display: none;
+  }
+  
+  .progress {
+    height: 10px;
+    border-radius: 5px;
+  }
+  
+  /* 模態框頭部和底部樣式 */
+  .modal-header, .modal-footer {
+    border-color: #dee2e6;
+    background-color: #f8f9fa;
+  }
+
+  /* 剪裁界面樣式 */
+  .cropper-container {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+  
+  /* 剪裁視圖框樣式 */
+  .cropper-view-box {
+    outline: 2px solid #0d6efd;
+    outline-color: rgba(13, 110, 253, 0.75);
+  }
+  
+  /* 剪裁框線條樣式 */
+  .cropper-line {
+    background-color: #0d6efd;
+  }
+  
+  /* 剪裁點樣式 */
+  .cropper-point {
+    background-color: #0d6efd;
+    width: 8px;
+    height: 8px;
+    opacity: 0.8;
+  }
+  
+  /* 預覽區域樣式 */
+  #preview-box {
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* 濾鏡按鈕樣式 */
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+  }
+  
+  .filter-buttons .btn {
+    font-size: 0.85rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 20px;
+  }
+  
+  .filter-buttons .btn.active {
+    background-color: #0d6efd;
+    color: white;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
+  }
+  
+  /* 上傳進度條容器樣式 */
+  .progress-container {
+    margin-top: 20px;
+    display: none;
+  }
+  
+  /* 模態框樣式優化 */
+  .modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+  }
+  
+  .modal-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+  }
+  
+  /* 上傳按鈕樣式 */
+  #cropBtn {
+    background-color: #0d6efd;
+    color: white;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  
+  #cropBtn:hover {
+    background-color: #0b5ed7;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+  }
+  
+  /* 圖片剪裁區域的網格背景樣式 */
+  .cropper-container {
+    background-image: 
+      linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0),
+      linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+  }
+  
+  /* 新增：剪裁區域操作指引 */
+  .crop-instructions {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e9f5ff;
+    border-radius: 5px;
+    border-left: 4px solid #0d6efd;
+  }
+  
+  .crop-instructions ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  
+  .crop-instructions li {
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+
+  /* 重要：修改裁剪界面樣式，確保不顯示圓形而是矩形 */
+  .img-container {
+    background-color: #f5f5f5;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    height: 400px !important;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: visible !important;
+    max-width: 100%;
+  }
+  
+  /* 確保裁剪圖像正常顯示 */
+  #cropperImage {
+    display: block !important;
+    max-height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  /* 裁剪框樣式增強 */
+  .cropper-crop-box {
+    border: 2px solid #0d6efd !important;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
+  
+  .cropper-view-box {
+    outline: 2px solid #0d6efd !important;
+    outline-color: rgba(13, 110, 253, 0.75) !important;
+  }
+  
+  .cropper-line {
+    background-color: #0d6efd !important;
+    opacity: 0.8 !important;
+  }
+  
+  .cropper-point {
+    background-color: #0d6efd !important;
+    border: 1px solid white !important;
+    width: 10px !important;
+    height: 10px !important;
+    opacity: 1 !important;
+  }
+  
+  /* 避免模態框內的頭像圓形規則影響裁剪圖像 */
+  #avatarModal img:not(#preview-box img) {
+    border-radius: 0 !important;
+  }
+  
+  /* 確保Cropper容器正確顯示 */
+  #cropper-container {
+    display: none;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  
+  #cropper-container.show {
+    display: flex !important;
+  }
+
+  /* 確保裁剪區域正確顯示 */
+  .img-container {
+    max-height: 400px;
+    background-color: #f8f9fa;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  #cropperImage {
+    display: block;
+    max-width: 100%;
+    max-height: 400px;
+  }
+  
+  /* 確保裁剪框顯示為虛線邊框 */
+  .cropper-crop-box {
+    border: 1px dashed #fff;
+  }
+  
+  .cropper-view-box {
+    outline: 1px solid #fff;
+    outline-color: rgba(255, 255, 255, 0.8);
+  }
+  
+  /* 確保模態框中的圖像不受圓形樣式影響 */
+  #avatarModal img:not(#preview) {
+    border-radius: 0 !important;
+  }
+  
+  /* 預覽框樣式 */
+  #preview-box {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: 3px solid #fff;
+  }
+  
+  /* 濾鏡按鈕樣式 */
+  .filter-buttons .btn.active {
+    background-color: #0d6efd;
+    color: white;
+  }
+  
+  /* 控制裁剪容器的可見性 */
+  #cropper-container {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+  }
+
+  /* 確保裁剪預覽是圓形 */
+  .avatar-preview img {
+    border-radius: 50% !important;
+  }
+
+  #preview-box img {
+    border-radius: 50% !important;
+  }
+
+  /* 更新: 確保裁剪框和預覽是矩形 */
+  .cropper-view-box,
+  .cropper-face,
+  .cropper-crop-box {
+    border-radius: 0 !important;
+  }
+
+  /* 避免在預覽時圖片變成圓形 */
+  #preview-box img {
+    border-radius: 50% !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row">
+    <!-- 左側側邊欄 -->
+    <div class="col-lg-3 mb-4">
+      <div class="sidebar">
+        <!-- 用戶信息 -->
+        <div class="profile-section text-center mb-4">
+          <div class="avatar-container">
+            <img id="current-avatar" src="{{ user.avatar.url|default:'https://via.placeholder.com/150' }}" alt="{{ user.username }} 的頭像">
+            <div class="mb-3">
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#avatarModal">
+                <i class="fas fa-camera"></i> 更換頭像
+              </button>
+            </div>
+          </div>
+          <h5 class="mb-1">{{ user.username }}</h5>
+          <p class="text-muted mb-0">{{ user.email }}</p>
+          {% if user.role == "HOST" %}
+            <span class="badge bg-success mt-2">房東</span>
+          {% else %}
+            <span class="badge bg-info mt-2">旅客</span>
+          {% endif %}
+        </div>
+        
+        <!-- 導航菜單 -->
+        <div class="profile-section">
+          <h5 class="section-title">用戶功能</h5>
+          <div class="profile-menu">
+            <div class="list-group">
+              <a href="{% url 'users:edit_profile' %}" class="list-group-item list-group-item-action active">
+                <i class="fas fa-user-edit"></i> 編輯個人資料
+              </a>
+              <a href="{% url 'users:change_password' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-key"></i> 更改密碼
+              </a>
+              {% if user.role == "GUEST" %}
+              <a href="{% url 'users:apply_to_be_host' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-house-user"></i> 申請成為房東
+              </a>
+              {% endif %}
+              <a href="{% url 'users:verification_dashboard' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-shield-alt"></i> 帳號驗證
+              </a>
+              {% if user.role == "HOST" %}
+              <a href="{% url 'users:host_dashboard' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt"></i> 房東儀表板
+              </a>
+              {% else %}
+              <a href="{% url 'users:guest_dashboard' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt"></i> 用戶儀表板
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 右側個人資料表單 -->
+    <div class="col-lg-9">
+      <div class="form-section">
+        <h3 class="section-title">個人資料</h3>
+        
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+        
+        <form method="post">
+          {% csrf_token %}
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="{{ form.first_name.id_for_label }}" class="form-label">名字</label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}
+                <div class="error-message">{{ form.first_name.errors }}</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.last_name.id_for_label }}" class="form-label">姓氏</label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}
+                <div class="error-message">{{ form.last_name.errors }}</div>
+              {% endif %}
+            </div>
+          </div>
+          
+          <div class="mb-4">
+            <label for="{{ form.email.id_for_label }}" class="form-label">電子郵件</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="error-message">{{ form.email.errors }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="mb-4">
+            <label for="{{ form.phone.id_for_label }}" class="form-label">電話號碼</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}
+              <div class="error-message">{{ form.phone.errors }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="mb-4">
+            <label for="{{ form.address.id_for_label }}" class="form-label">地址</label>
+            {{ form.address }}
+            {% if form.address.errors %}
+              <div class="error-message">{{ form.address.errors }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="mb-4">
+            <label for="{{ profile_form.bio.id_for_label }}" class="form-label">個人簡介</label>
+            {{ profile_form.bio }}
+            {% if profile_form.bio.errors %}
+              <div class="error-message">{{ profile_form.bio.errors }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="mb-4">
+            <label for="{{ profile_form.location.id_for_label }}" class="form-label">所在地</label>
+            {{ profile_form.location }}
+            {% if profile_form.location.errors %}
+              <div class="error-message">{{ profile_form.location.errors }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="text-end">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save me-2"></i>保存更改
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Avatar Upload Modal -->
+<div class="modal fade" id="avatarModal" tabindex="-1" aria-labelledby="avatarModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="avatarModalLabel">編輯頭像</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-8">
+            <!-- 添加文件選擇輸入 -->
+            <div class="mb-3">
+              <label for="avatar-input" class="form-label">選擇照片</label>
+              <input type="file" class="form-control" id="avatar-input" accept="image/jpeg,image/png,image/gif">
+            </div>
+            <div id="cropper-container" class="img-container">
+              <img id="cropperImage" src="" alt="裁剪圖片" style="max-width: 100%; display: block;">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="preview-wrapper">
+              <h5 class="preview-title">預覽</h5>
+              <div id="preview-box" class="preview-container">
+                <div id="avatar-preview">
+                  <img src="" alt="頭像預覽">
+                </div>
+              </div>
+              <div class="avatar-filter-group">
+                <h6 class="filter-title">選擇濾鏡效果：</h6>
+                <div class="filter-buttons">
+                  <button type="button" class="btn filter-btn active" data-filter="none">原始</button>
+                  <button type="button" class="btn filter-btn" data-filter="grayscale">黑白</button>
+                  <button type="button" class="btn filter-btn" data-filter="sepia">復古</button>
+                  <button type="button" class="btn filter-btn" data-filter="saturate">鮮豔</button>
+                </div>
+              </div>
+            </div>
+            <div id="upload-progress-container" class="progress-wrapper">
+              <div class="mb-2">上傳進度：<span id="upload-progress-text">0%</span></div>
+              <div class="progress">
+                <div id="upload-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+        <button type="button" id="crop-btn" class="btn btn-primary btn-upload">上傳頭像</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- jQuery (確保先加載) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Cropper.js 插件 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+<!-- SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+// 在文檔完全加載後執行
+document.addEventListener('DOMContentLoaded', function() {
+  console.log("DOM完全加載，開始初始化頭像上傳功能");
+  
+  // 全局變量
+  let cropper = null;
+  let uploadedImageName = '';
+  let uploadedImageType = '';
+  let currentFilter = 'none';
+  
+  // 獲取DOM元素（直接使用原生JavaScript）
+  const cropBtn = document.getElementById('crop-btn');
+  const avatarInput = document.getElementById('avatar-input');
+  const cropperContainer = document.getElementById('cropper-container');
+  const uploadProgressContainer = document.getElementById('upload-progress-container');
+  const uploadProgressBar = document.getElementById('upload-progress-bar');
+  const uploadProgressText = document.getElementById('upload-progress-text');
+  const previewBox = document.getElementById('preview-box');
+  const cropperImage = document.getElementById('cropperImage');
+  
+  // 檢查DOM元素是否存在
+  console.log("檢查關鍵DOM元素:");
+  console.log("- 裁剪按鈕:", cropBtn ? "已找到" : "未找到");
+  console.log("- 文件輸入:", avatarInput ? "已找到" : "未找到");
+  console.log("- 裁剪容器:", cropperContainer ? "已找到" : "未找到");
+  console.log("- 裁剪圖像:", cropperImage ? "已找到" : "未找到");
+  console.log("- 預覽框:", previewBox ? "已找到" : "未找到");
+  
+  // 模態框元素
+  const avatarModal = document.getElementById('avatarModal');
+  
+  // 當文件選擇變更時
+  if (avatarInput) {
+    avatarInput.addEventListener('change', function(event) {
+      console.log("文件選擇事件觸發");
+      const file = this.files[0];
+      
+      if (file) {
+        console.log("選擇的文件:", file.name, "類型:", file.type, "大小:", file.size);
+        
+        try {
+          // 檢查檔案大小和類型
+          if (validateFile(file)) {
+            console.log("文件驗證通過，準備設置裁剪器");
+            
+            // 重置任何現有裁剪器
+            resetCropper();
+            
+            // 設置裁剪器
+            setupCropper(file);
+          }
+        } catch (error) {
+          console.error("處理文件選擇時出錯:", error);
+          Swal.fire({
+            icon: 'error',
+            title: '錯誤',
+            text: '處理文件時出錯: ' + error.message
+          });
+        }
+      } else {
+        console.log("未選擇文件");
+      }
+    });
+  }
+  
+  // 濾鏡按鈕點擊事件
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      // 移除所有active類
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      // 添加active類到當前按鈕
+      this.classList.add('active');
+      
+      currentFilter = this.getAttribute('data-filter');
+      console.log("選擇濾鏡:", currentFilter);
+      
+      // 應用濾鏡到預覽圖像
+      applyFilterToPreview(currentFilter);
+    });
+  });
+  
+  // 裁剪按鈕點擊事件
+  if (cropBtn) {
+    cropBtn.addEventListener('click', function() {
+      console.log("裁剪按鈕點擊");
+      
+      if (!cropper) {
+        console.error("裁剪器未初始化");
+        Swal.fire({
+          icon: 'error',
+          title: '錯誤',
+          text: '請先選擇並裁剪圖片'
+        });
+        return;
+      }
+      
+      uploadCroppedImage();
+    });
+  }
+  
+  // 設置裁剪器
+  function setupCropper(file) {
+    console.log("開始設置裁剪器，文件名:", file.name);
+    
+    // 設置上傳的圖片名稱和類型
+    uploadedImageName = file.name;
+    uploadedImageType = file.type;
+    
+    // 顯示裁剪容器和上傳按鈕
+    if (cropperContainer) cropperContainer.style.display = 'flex';
+    if (cropBtn) cropBtn.style.display = 'inline-block';
+    
+    console.log("裁剪容器和按鈕已顯示");
+    
+    // 設置圖片源
+    const reader = new FileReader();
+    
+    reader.onload = function(e) {
+      console.log("文件讀取完成，準備設置圖片源");
+      
+      try {
+        if (!cropperImage) {
+          console.error("找不到裁剪圖像元素");
+          alert("找不到裁剪圖像元素，請刷新頁面重試");
+          return;
+        }
+        
+        // 設置圖片源
+        cropperImage.src = e.target.result;
+        cropperImage.style.display = 'block';
+        
+        console.log("圖片源已設置，路徑長度:", e.target.result.length);
+        
+        // 確保如果已經存在cropper實例，先銷毀它
+        if (cropper) {
+          console.log("銷毀現有cropper實例");
+          cropper.destroy();
+          cropper = null;
+        }
+        
+        // 使用短延時確保DOM更新後再初始化Cropper
+        setTimeout(function() {
+          console.log("延時後初始化Cropper.js");
+          
+          try {
+            // 初始化Cropper.js
+            cropper = new Cropper(cropperImage, {
+              aspectRatio: 1,     // 保持1:1的寬高比（頭像）
+              viewMode: 1,        // 限制裁剪框不超出圖片的範圍
+              dragMode: 'crop',   // 默認模式為裁剪
+              guides: true,       // 顯示裁剪框上的虛線
+              center: true,       // 顯示裁剪框中心的指示器
+              highlight: true,    // 高亮顯示裁剪框內的圖像
+              background: true,   // 顯示容器的網格背景
+              autoCropArea: 0.8,  // 初始裁剪框大小為圖片的80%
+              responsive: true,
+              zoomable: true,     // 允許縮放
+              wheelZoomRatio: 0.1, // 鼠標滾輪縮放比例
+              rotatable: false,   // 不允許旋轉
+              scalable: false,    // 不允許縮放
+              // 確保裁剪框可見和可操作
+              cropBoxMovable: true,
+              cropBoxResizable: true,
+              toggleDragModeOnDblclick: true, // 雙擊切換模式
+              minCropBoxWidth: 100,
+              minCropBoxHeight: 100,
+              // 自定義預覽類
+              preview: '#preview-box',
+              ready: function() {
+                console.log("Cropper.js就緒，立即更新預覽");
+                // 裁剪器就緒後立即更新預覽
+                updatePreview();
+              },
+              cropend: function(event) {
+                // 裁剪結束時更新預覽
+                console.log("裁剪結束，更新預覽");
+                updatePreview();
+              },
+              crop: function(event) {
+                // 裁剪過程中也更新預覽 (但減少更新頻率以提高性能)
+                if (!this.updateTimer) {
+                  this.updateTimer = setTimeout(function() {
+                    updatePreview();
+                    this.updateTimer = null;
+                  }.bind(this), 100);
+                }
+              }
+            });
+            
+            console.log("Cropper.js初始化成功");
+            
+            // 設置自定義樣式，確保裁剪框清晰可見
+            const cropBoxes = document.querySelectorAll('.cropper-crop-box');
+            cropBoxes.forEach(box => {
+              box.style.borderColor = '#0d6efd';
+              box.style.borderWidth = '2px';
+            });
+            
+            const viewBoxes = document.querySelectorAll('.cropper-view-box');
+            viewBoxes.forEach(box => {
+              box.style.outline = '2px solid #0d6efd';
+            });
+            
+            const dashed = document.querySelectorAll('.cropper-dashed');
+            dashed.forEach(d => {
+              d.style.borderColor = 'rgba(13, 110, 253, 0.5)';
+            });
+            
+            const points = document.querySelectorAll('.cropper-point');
+            points.forEach(p => {
+              p.style.backgroundColor = '#0d6efd';
+              p.style.width = '10px';
+              p.style.height = '10px';
+            });
+            
+            // 再次調用updatePreview確保預覽區域更新
+            setTimeout(updatePreview, 200);
+            
+          } catch (error) {
+            console.error("初始化Cropper.js時出錯:", error);
+            alert("初始化裁剪器失敗: " + error.message);
+          }
+        }, 100); // 短延時確保DOM更新
+      } catch (error) {
+        console.error("設置Cropper時出錯:", error);
+        alert("設置裁剪器時出錯: " + error.message);
+      }
+    };
+    
+    reader.onerror = function() {
+      console.error("讀取文件時出錯");
+      Swal.fire({
+        icon: 'error',
+        title: '錯誤',
+        text: '無法讀取選擇的文件'
+      });
+    };
+    
+    console.log("開始讀取文件");
+    try {
+      reader.readAsDataURL(file);
+    } catch (error) {
+      console.error("讀取文件為DataURL時出錯:", error);
+      alert('讀取文件時出錯: ' + error.message);
+    }
+  }
+  
+  // 更新預覽
+  function updatePreview() {
+    if (!cropper) {
+      console.log("無法更新預覽，裁剪器未初始化");
+      return;
+    }
+    
+    try {
+      console.log("開始更新預覽...");
+      
+      // 檢查預覽框是否存在
+      if (!previewBox) {
+        console.error("預覽框不存在，嘗試重新獲取");
+        previewBox = document.getElementById('preview-box');
+        if (!previewBox) {
+          console.error("無法找到預覽框元素");
+          return;
+        }
+      }
+      
+      // 獲取裁剪的畫布
+      const canvas = cropper.getCroppedCanvas({
+        width: 200,
+        height: 200,
+        fillColor: '#fff',
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high'
+      });
+      
+      if (canvas) {
+        // 清空預覽容器
+        previewBox.innerHTML = '';
+        console.log("預覽容器已清空");
+        
+        // 獲取數據URL
+        const imageUrl = canvas.toDataURL(uploadedImageType || 'image/jpeg');
+        console.log("生成預覽圖像URL長度:", imageUrl.length);
+        
+        // 創建一個圖片元素
+        const img = document.createElement('img');
+        img.src = imageUrl;
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '50%';
+        
+        // 添加到預覽容器
+        previewBox.appendChild(img);
+        console.log("預覽圖像已添加到預覽容器");
+        
+        // 應用當前選擇的濾鏡
+        applyFilterToPreview(currentFilter);
+        
+        console.log("預覽已完全更新");
+        
+        // 為了確認預覽是否真的更新，在控制台輸出預覽容器的內容
+        console.log("預覽容器內容:", previewBox.innerHTML.substring(0, 50) + "...");
+      } else {
+        console.error("無法獲取裁剪畫布");
+        previewBox.innerHTML = '<span class="text-danger">無法生成預覽</span>';
+      }
+    } catch (error) {
+      console.error("更新預覽時出錯:", error);
+      if (previewBox) {
+        previewBox.innerHTML = '<span class="text-danger">預覽失敗</span>';
+      }
+    }
+  }
+  
+  // 應用濾鏡到預覽圖像
+  function applyFilterToPreview(filterType) {
+    if (!previewBox) {
+      console.log("預覽框不存在");
+      return;
+    }
+    
+    const img = previewBox.querySelector('img');
+    if (!img) {
+      console.log("無法應用濾鏡，預覽圖像不存在");
+      return;
+    }
+    
+    // 移除所有濾鏡
+    img.style.filter = 'none';
+    
+    // 應用選擇的濾鏡
+    if (filterType === 'grayscale') {
+      img.style.filter = 'grayscale(1)';
+    } else if (filterType === 'sepia') {
+      img.style.filter = 'sepia(0.7)';
+    } else if (filterType === 'saturate') {
+      img.style.filter = 'saturate(2)';
+    } else if (filterType === 'blur') {
+      img.style.filter = 'blur(1px)';
+    }
+    
+    console.log("已應用濾鏡:", filterType);
+  }
+  
+  // 上傳裁剪後的圖片
+  function uploadCroppedImage() {
+    if (!cropper) {
+      console.error("裁剪器未初始化，無法上傳");
+      Swal.fire({
+        icon: 'error',
+        title: '錯誤',
+        text: '請先選擇並裁剪圖片'
+      });
+      return;
+    }
+    
+    console.log("準備上傳裁剪後的圖片");
+    
+    // 禁用上傳按鈕
+    if (cropBtn) {
+      cropBtn.disabled = true;
+      cropBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> 上傳中...';
+    }
+    
+    // 顯示進度條
+    if (uploadProgressContainer) uploadProgressContainer.style.display = 'block';
+    if (uploadProgressBar) {
+      uploadProgressBar.style.width = '0%';
+      uploadProgressBar.setAttribute('aria-valuenow', '0');
+      uploadProgressText.textContent = '0%';
+    }
+    
+    try {
+      // 獲取裁剪後的圖像數據 (使用較小的尺寸以提高性能)
+      cropper.getCroppedCanvas({
+        width: 400,
+        height: 400,
+        fillColor: '#fff',
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high'
+      }).toBlob(function(blob) {
+        if (!blob) {
+          console.error("無法生成Blob對象");
+          Swal.fire({
+            icon: 'error',
+            title: '錯誤',
+            text: '處理圖片失敗，無法生成數據'
+          });
+          resetUploadState();
+          return;
+        }
+        
+        console.log("成功生成Blob對象，大小:", blob.size, "bytes", "類型:", blob.type);
+        
+        // 創建FormData對象
+        const formData = new FormData();
+        
+        // 添加CSRF令牌
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        formData.append('csrfmiddlewaretoken', csrfToken);
+        
+        // 添加圖像文件
+        formData.append('avatar', blob, 'avatar_' + new Date().getTime() + '.jpg');
+        
+        // 如果有濾鏡，也添加到表單中
+        if (currentFilter !== 'none') {
+          formData.append('filter_type', currentFilter);
+          console.log("添加濾鏡類型:", currentFilter);
+        }
+        
+        console.log("準備發送AJAX請求");
+        
+        // 發送AJAX請求
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '{% url "users:upload_avatar" %}', true);
+        
+        // 進度更新
+        xhr.upload.onprogress = function(e) {
+          if (e.lengthComputable) {
+            const percentComplete = Math.round((e.loaded / e.total) * 100);
+            console.log("上傳進度:", percentComplete + "%");
+            if (uploadProgressBar) {
+              uploadProgressBar.style.width = percentComplete + '%';
+              uploadProgressBar.setAttribute('aria-valuenow', percentComplete);
+              uploadProgressText.textContent = percentComplete + '%';
+            }
+          }
+        };
+        
+        // 請求完成處理
+        xhr.onload = function() {
+          console.log("請求完成，狀態:", xhr.status, "響應:", xhr.responseText.substring(0, 100) + "...");
+          
+          if (xhr.status === 200) {
+            try {
+              const response = JSON.parse(xhr.responseText);
+              console.log("伺服器響應:", response);
+              
+              if (response.success) {
+                // 添加時間戳以防止瀏覽器緩存
+                const timestamp = new Date().getTime();
+                const newAvatarUrl = response.url + '?t=' + timestamp;
+                
+                console.log("更新頭像URL:", newAvatarUrl);
+                
+                // 更新頁面上的頭像
+                const currentAvatar = document.getElementById('current-avatar');
+                if (currentAvatar) {
+                  currentAvatar.src = newAvatarUrl;
+                  console.log("頭像已更新");
+                }
+                
+                // 顯示成功消息
+                Swal.fire({
+                  icon: 'success',
+                  title: '成功',
+                  text: '頭像更新成功',
+                  timer: 1500,
+                  showConfirmButton: false
+                });
+                
+                // 關閉模態框
+                setTimeout(function() {
+                  const modal = bootstrap.Modal.getInstance(avatarModal);
+                  if (modal) modal.hide();
+                  resetCropper();
+                }, 1500);
+              } else {
+                // 顯示錯誤消息
+                console.error("上傳失敗:", response.error);
+                Swal.fire({
+                  icon: 'error',
+                  title: '錯誤',
+                  text: response.error || '頭像更新失敗'
+                });
+              }
+            } catch (error) {
+              console.error("解析伺服器響應時出錯:", error, "原始响应:", xhr.responseText);
+              Swal.fire({
+                icon: 'error',
+                title: '錯誤',
+                text: '處理伺服器響應時出錯: ' + error.message
+              });
+            }
+          } else {
+            console.error("請求失敗，狀態碼:", xhr.status, "響應:", xhr.responseText);
+            Swal.fire({
+              icon: 'error',
+              title: '錯誤',
+              text: '上傳失敗：伺服器返回錯誤 ' + xhr.status
+            });
+          }
+          
+          resetUploadState();
+        };
+        
+        // 網絡錯誤處理
+        xhr.onerror = function(e) {
+          console.error("網絡錯誤:", e);
+          Swal.fire({
+            icon: 'error',
+            title: '錯誤',
+            text: '網絡錯誤，上傳失敗'
+          });
+          resetUploadState();
+        };
+        
+        // 發送請求
+        xhr.send(formData);
+        console.log("請求已發送");
+      }, uploadedImageType || 'image/jpeg', 0.92); // 使用較高質量
+    } catch (error) {
+      console.error("準備上傳過程中出錯:", error);
+      alert('處理圖片時出錯: ' + error.message);
+      resetUploadState();
+    }
+  }
+  
+  // 重置上傳狀態
+  function resetUploadState() {
+    console.log("重置上傳狀態");
+    if (cropBtn) {
+      cropBtn.disabled = false;
+      cropBtn.textContent = '上傳頭像';
+    }
+    
+    if (uploadProgressContainer) uploadProgressContainer.style.display = 'none';
+  }
+  
+  // 重置裁剪器
+  function resetCropper() {
+    console.log("重置裁剪器");
+    if (cropper) {
+      cropper.destroy();
+      cropper = null;
+    }
+    
+    // 重置文件輸入
+    if (avatarInput) avatarInput.value = '';
+    
+    // 隱藏裁剪容器和上傳按鈕
+    if (cropperContainer) cropperContainer.style.display = 'none';
+    if (cropBtn) cropBtn.style.display = 'none';
+    
+    // 隱藏進度條
+    const progressBar = document.querySelector('.progress');
+    if (progressBar) progressBar.style.display = 'none';
+    
+    // 重置濾鏡
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-filter') === 'none') {
+        btn.classList.add('active');
+      }
+    });
+    
+    currentFilter = 'none';
+    
+    // 清空預覽
+    if (previewBox) previewBox.innerHTML = '';
+  }
+  
+  // 檢查檔案是否有效
+  function validateFile(file) {
+    console.log("驗證文件:", file.name);
+    
+    // 檢查檔案類型
+    const acceptedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    if (!acceptedTypes.includes(file.type)) {
+      console.log("文件類型不支持:", file.type);
+      Swal.fire({
+        icon: 'error',
+        title: '格式不支援',
+        text: '只支援 JPEG、PNG 和 GIF 格式'
+      });
+      return false;
+    }
+    
+    // 檢查檔案大小 (最大2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      console.log("文件過大:", file.size);
+      Swal.fire({
+        icon: 'error',
+        title: '檔案過大',
+        text: '圖片大小不能超過 2MB'
+      });
+      return false;
+    }
+    
+    console.log("文件驗證通過");
+    return true;
+  }
+});
+</script>
+{% endblock %}

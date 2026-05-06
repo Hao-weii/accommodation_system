@@ -1,0 +1,17 @@
+/* 內聯頭像樣式 - 用於動態引入 */
+img[src*="avatar"],
+img[src*="avatars"],
+img[alt*="頭像"],
+img[alt*="Avatar"],
+#current-avatar {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+#current-avatar {
+    width: 150px !important;
+    height: 150px !important;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}

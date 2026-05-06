@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>我的預訂</h2>
+    <div class="row">
+        {% for booking in bookings %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ booking.rental_property.title }}</h5>
+                    <p class="card-text">
+                        <strong>入住日期：</strong>{{ booking.check_in_date|date:"Y-m-d" }}<br>
+                        <strong>退房日期：</strong>{{ booking.check_out_date|date:"Y-m-d" }}<br>
+                        <strong>狀態：</strong>{{ booking.get_status_display }}<br>
+                        <strong>人數：</strong>{{ booking.guest_count }}人
+                    </p>
+                    <a href="{% url 'bookings:booking_detail' booking.pk %}" class="btn btn-primary">查看詳情</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>您目前沒有任何預訂。</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

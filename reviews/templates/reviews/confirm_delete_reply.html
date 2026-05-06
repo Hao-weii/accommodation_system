@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}確認刪除回覆{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>確認刪除回覆</h2>
+        </div>
+        <div class="card-body">
+            <p>您確定要刪除這條回覆嗎？此操作無法撤銷。</p>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5>原評論：</h5>
+                    <p>{{ reply.review.comment }}</p>
+                    <small>評分：{{ reply.review.rating }}/5</small>
+                    <br>
+                    <small class="text-muted">評論者：{{ reply.review.user.username }}</small>
+
+                    <hr>
+
+                    <h5>您的回覆：</h5>
+                    <p>{{ reply.content }}</p>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">確認刪除</button>
+                <a href="{% url 'reviews:review_detail' pk=reply.review.pk %}" class="btn btn-secondary">取消</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

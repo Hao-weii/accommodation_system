@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}創建支付{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>創建支付</h2>
+        </div>
+        <div class="card-body">
+            <div class="mb-4">
+                <h5>預訂詳情：</h5>
+                <div class="card">
+                    <div class="card-body">
+                        <h6>{{ booking.rental_property.title }}</h6>
+                        <p>入住時間：{{ booking.check_in_date|date:"Y-m-d" }}</p>
+                        <p>退房時間：{{ booking.check_out_date|date:"Y-m-d" }}</p>
+                        <p>總價：NT$ {{ booking.total_price }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="alert alert-info">
+                    <p>請確認以下支付信息：</p>
+                    <ul>
+                        <li>支付金額：NT$ {{ booking.total_price }}</li>
+                        <li>支付方式：信用卡</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">確認支付</button>
+                    <a href="{% url 'booking_detail' pk=booking.pk %}" class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

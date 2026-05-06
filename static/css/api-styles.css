@@ -1,0 +1,50 @@
+/* API 頁面頭像樣式 */
+img[src*="avatar"],
+img[src*="avatars"],
+img[alt*="頭像"],
+img[alt*="Avatar"],
+#current-avatar,
+.avatar,
+.user-avatar,
+.avatar-image,
+.profile-image {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    aspect-ratio: 1/1 !important;
+}
+
+/* 修正API頁面的頭像尺寸 */
+#current-avatar,
+.avatar-container img,
+.profile-section img[src*="avatar"] {
+    width: 150px !important;
+    height: 150px !important;
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: 3px solid #fff;
+}
+
+/* 確保所有模態框中的頭像預覽是圓形的 */
+#preview-box,
+.preview-container img,
+.cropper-view-box,
+.cropper-face {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
+/* 修正裁剪區域 */
+.img-container {
+    overflow: hidden !important;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* API頁面特定調整 */
+[data-api-profile="true"] img {
+    border-radius: 50% !important;
+}

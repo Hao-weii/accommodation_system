@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}登錄{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">登錄</h4>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            用戶名或密碼不正確，請重試。
+                        </div>
+                    {% endif %}
+                    
+                    {% if next %}
+                        {% if user.is_authenticated %}
+                            <div class="alert alert-warning">
+                                您的帳戶沒有訪問此頁面的權限。請使用有權限的帳戶登錄。
+                            </div>
+                        {% else %}
+                            <div class="alert alert-info">
+                                請登錄以查看此頁面。
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                    
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">用戶名：</label>
+                            <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">密碼：</label>
+                            <input type="password" name="password" id="id_password" class="form-control" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">登錄</button>
+                        </div>
+                        <input type="hidden" name="next" value="{{ next }}">
+                    </form>
+                    
+                    <div class="mt-3 text-center">
+                        <p>
+                            <a href="{% url 'password_reset' %}">忘記密碼？</a>
+                        </p>
+                        <p>
+                            還沒有帳號？ <a href="{% url 'users:register' %}">註冊</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

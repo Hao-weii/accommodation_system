@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}手機驗證 | 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">手機號碼驗證</h4>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <div class="alert alert-info mb-3">
+                        <p class="mb-0"><i class="bi bi-info-circle me-2"></i>我們已將驗證碼發送至您的手機號碼: {{ user.phone }}</p>
+                    </div>
+                    
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="code" class="form-label">請輸入驗證碼</label>
+                            <input type="text" class="form-control form-control-lg text-center" id="code" name="code" required placeholder="請輸入6位數驗證碼" maxlength="6" pattern="[0-9]{6}">
+                            <div class="invalid-feedback">
+                                請輸入正確的6位數驗證碼
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>驗證手機
+                            </button>
+                            <a href="{% url 'users:send_phone_verification' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-repeat me-2"></i>重新發送驗證碼
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'users:verification_dashboard' %}" class="text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i>返回驗證儀表板
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 表單驗證腳本
+(function() {
+    'use strict';
+    
+    var forms = document.querySelectorAll('.needs-validation');
+    
+    Array.prototype.slice.call(forms).forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+</script>
+{% endblock %} 

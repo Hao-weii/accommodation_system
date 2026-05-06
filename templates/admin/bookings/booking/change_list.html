@@ -1,0 +1,40 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block content_title %}
+<h1>預訂管理</h1>
+{% if stats %}
+<div style="margin-bottom: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 5px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">總預訂數</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #007bff;">{{ stats.total_bookings }}</p>
+        </div>
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">待確認預訂</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #ffc107;">{{ stats.pending_bookings }}</p>
+        </div>
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">今日入住</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #28a745;">{{ stats.today_check_in }}</p>
+        </div>
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">今日退房</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #dc3545;">{{ stats.today_check_out }}</p>
+        </div>
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">總收入</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #28a745;">NT$ {{ stats.total_revenue }}</p>
+        </div>
+        <div style="padding: 10px; background-color: white; border-radius: 5px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h4 style="margin: 0; color: #6c757d;">平均入住天數</h4>
+            <p style="margin: 5px 0; font-size: 24px; color: #17a2b8;">{{ stats.avg_stay_length|floatformat:1 }} 天</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{{ block.super }}
+{% endblock %}

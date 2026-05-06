@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}評價詳情{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>評價詳情</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>基本資訊</h4>
+                    <p><strong>評價者：</strong>{{ review.reviewer.username }}</p>
+                    <p><strong>被評價者：</strong>{{ review.reviewee.username }}</p>
+                    <p><strong>評價類型：</strong>{{ review.get_review_type_display }}</p>
+                    <p><strong>評價時間：</strong>{{ review.created_at|date:"Y-m-d H:i" }}</p>
+                    <p><strong>狀態：</strong>
+                        <span
+                            class="badge {% if review.status == 'APPROVED' %}bg-success{% elif review.status == 'PENDING' %}bg-warning{% elif review.status == 'REJECTED' %}bg-danger{% elif review.status == 'HIDDEN' %}bg-secondary{% elif review.status == 'FEATURED' %}bg-primary{% endif %}">
+                            {{ review.get_status_display }}
+                        </span>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h4>評分</h4>
+                    <p><strong>總體評分：</strong>
+                        <span class="text-warning">
+                            {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %} {% endfor %} </span>
+                                ({{ review.rating }}/5)
+                    </p>
+                    {% if review.cleanliness_rating %}
+                    <p><strong>清潔度：</strong>{{ review.cleanliness_rating }}/5</p>
+                    {% endif %}
+                    {% if review.communication_rating %}
+                    <p><strong>溝通：</strong>{{ review.communication_rating }}/5</p>
+                    {% endif %}
+                    {% if review.value_rating %}
+                    <p><strong>性價比：</strong>{{ review.value_rating }}/5</p>
+                    {% endif %}
+                    {% if review.accuracy_rating %}
+                    <p><strong>準確度：</strong>{{ review.accuracy_rating }}/5</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4>評價內容</h4>
+                <div class="card">
+                    <div class="card-body">
+                        {{ review.comment|linebreaks }}
+                    </div>
+                </div>
+            </div>
+
+            {% if review.replies.all %}
+            <div class="mt-4">
+                <h4>回覆</h4>
+                {% for reply in review.replies.all %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ reply.user.username }}</strong>
+                            <small class="text-muted">{{ reply.created_at|date:"Y-m-d H:i" }}</small>
+                        </div>
+                        <p class="mb-0">{{ reply.content|linebreaks }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if review.status == 'APPROVED' and user == review.reviewee %}
+            <div class="mt-4">
+                <h4>回覆評價</h4>
+                <form method="post" action="{% url 'reviews:reply_to_review' pk=review.pk %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <textarea name="content" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">提交回覆</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

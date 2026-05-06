@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}上傳房源圖片 - {{ property.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>上傳房源圖片：{{ property.title }}</h1>
+    <p>房源 ID: {{ property.pk }}</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">上傳新圖片</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group mb-3">
+                    <label for="{{ form.image.id_for_label }}" class="form-label">選擇圖片文件</label>
+                    {{ form.image }}
+                    {% if form.image.errors %}
+                    <div class="invalid-feedback d-block">{{ form.image.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-group mb-3">
+                    <label for="{{ form.caption.id_for_label }}" class="form-label">圖片說明 (選填)</label>
+                    {{ form.caption }}
+                    {% if form.caption.errors %}
+                    <div class="invalid-feedback d-block">{{ form.caption.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="form-check mb-3">
+                    {{ form.is_primary }}
+                    <label class="form-check-label" for="{{ form.is_primary.id_for_label }}">設為主要圖片</label>
+                    {% if form.is_primary.errors %}
+                    <div class="invalid-feedback d-block">{{ form.is_primary.errors }}</div>
+                    {% endif %}
+                </div>
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">上傳</button>
+                <a href="{% url 'properties:property_images' property.pk %}" class="btn btn-secondary">取消</a>
+            </div>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

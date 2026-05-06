@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}房東預訂列表 - 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">我的房客預訂</h1>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">所有預訂記錄</h5>
+                <div>
+                    <a href="{% url 'properties:host_properties' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-home me-1"></i> 我的房源
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            {% if bookings %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>預訂號</th>
+                            <th>房源</th>
+                            <th>房客</th>
+                            <th>入住日期</th>
+                            <th>退房日期</th>
+                            <th>人數</th>
+                            <th>價格</th>
+                            <th>狀態</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.booking_number }}</td>
+                            <td>
+                                <a href="{% url 'properties:property_detail' booking.rental_property.id %}">
+                                    {{ booking.rental_property.title|truncatechars:25 }}
+                                </a>
+                            </td>
+                            <td>{{ booking.guest.username }}</td>
+                            <td>{{ booking.check_in_date|date:"Y-m-d" }}</td>
+                            <td>{{ booking.check_out_date|date:"Y-m-d" }}</td>
+                            <td>{{ booking.guest_count }}人</td>
+                            <td>¥{{ booking.total_price }}</td>
+                            <td>
+                                {% if booking.status == 'PENDING' %}
+                                <span class="badge bg-warning text-dark">待確認</span>
+                                {% elif booking.status == 'CONFIRMED' %}
+                                <span class="badge bg-primary">已確認</span>
+                                {% elif booking.status == 'CHECKED_IN' %}
+                                <span class="badge bg-success">已入住</span>
+                                {% elif booking.status == 'EXTENDED' %}
+                                <span class="badge bg-info">延長入住</span>
+                                {% elif booking.status == 'REQUESTING_CHECKOUT' %}
+                                <span class="badge bg-secondary">請求退房</span>
+                                {% elif booking.status == 'CHECKED_OUT' %}
+                                <span class="badge bg-secondary">已退房</span>
+                                {% elif booking.status == 'OVERDUE' %}
+                                <span class="badge bg-danger">逾期未退</span>
+                                {% elif booking.status == 'DAMAGED' %}
+                                <span class="badge bg-danger">損壞待處理</span>
+                                {% elif booking.status == 'EMERGENCY' %}
+                                <span class="badge bg-danger">意外情況</span>
+                                {% elif booking.status == 'CANCELLED' %}
+                                <span class="badge bg-dark">已取消</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
+                                        id="dropdownMenuButton{{ booking.id }}" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        操作
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton{{ booking.id }}">
+                                        <li><a class="dropdown-item"
+                                                href="{% url 'bookings:booking_detail' booking.id %}">
+                                                <i class="fas fa-eye me-1"></i> 查看詳情
+                                            </a></li>
+
+                                        {% if booking.status == 'PENDING' %}
+                                        <li><a class="dropdown-item text-primary" href="#"
+                                                onclick="confirmBooking({{ booking.id }})">
+                                                <i class="fas fa-check me-1"></i> 確認預訂
+                                            </a></li>
+                                        {% endif %}
+
+                                        {% if booking.status == 'CONFIRMED' %}
+                                        <li><a class="dropdown-item text-success" href="#"
+                                                onclick="checkInBooking({{ booking.id }})">
+                                                <i class="fas fa-door-open me-1"></i> 辦理入住
+                                            </a></li>
+                                        {% endif %}
+
+                                        {% if booking.status == 'CHECKED_IN' %}
+                                        <li><a class="dropdown-item text-info" href="#"
+                                                onclick="checkOutBooking({{ booking.id }})">
+                                                <i class="fas fa-door-closed me-1"></i> 辦理退房
+                                            </a></li>
+                                        {% endif %}
+
+                                        {% if booking.status == 'PENDING' or booking.status == 'CONFIRMED' %}
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+                                        <li><a class="dropdown-item text-danger" href="#"
+                                                onclick="cancelBooking({{ booking.id }})">
+                                                <i class="fas fa-times me-1"></i> 取消預訂
+                                            </a></li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                您還沒有收到任何預訂。請確保您的房源資訊豐富完整，並設定合理的價格，以吸引更多客人。
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function confirmBooking(bookingId) {
+        if (confirm('確定要確認此預訂嗎？')) {
+            window.location.href = `/bookings/${bookingId}/confirm/`;
+        }
+    }
+
+    function checkInBooking(bookingId) {
+        if (confirm('確定要為此預訂辦理入住嗎？')) {
+            window.location.href = `/bookings/${bookingId}/check-in/`;
+        }
+    }
+
+    function checkOutBooking(bookingId) {
+        if (confirm('確定要為此預訂辦理退房嗎？')) {
+            window.location.href = `/bookings/${bookingId}/check-out/`;
+        }
+    }
+
+    function cancelBooking(bookingId) {
+        if (confirm('確定要取消此預訂嗎？此操作不可撤銷！')) {
+            window.location.href = `/bookings/${bookingId}/cancel/`;
+        }
+    }
+</script>
+{% endblock %}

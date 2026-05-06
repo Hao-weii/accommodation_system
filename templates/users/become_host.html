@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}成為房東 | 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">申請成為房東</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-4">
+                        <h5 class="alert-heading"><i class="bi bi-info-circle me-2"></i>成為房東的好處</h5>
+                        <p class="mb-0">成為房東後，您可以：</p>
+                        <ul class="mb-0">
+                            <li>發布自己的房源並獲取收入</li>
+                            <li>靈活管理您的房屋和預訂</li>
+                            <li>與來自世界各地的旅客交流</li>
+                            <li>獲得專業的房東支持和資源</li>
+                        </ul>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label for="reason" class="form-label">您為什麼想成為房東？</label>
+                            <textarea name="reason" id="reason" class="form-control" rows="3" required></textarea>
+                            <div class="invalid-feedback">
+                                請填寫您想成為房東的原因。
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="experience" class="form-label">您有任何相關經驗嗎？</label>
+                            <textarea name="experience" id="experience" class="form-control" rows="3" required></textarea>
+                            <div class="invalid-feedback">
+                                請填寫您的相關經驗。
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="property_description" class="form-label">描述您計劃出租的房源</label>
+                            <textarea name="property_description" id="property_description" class="form-control" rows="4" required></textarea>
+                            <div class="invalid-feedback">
+                                請描述您計劃出租的房源。
+                            </div>
+                            <small class="form-text text-muted">
+                                例如：位置、類型、大小、設施等。
+                            </small>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                            <label class="form-check-label" for="termsCheck">
+                                我同意遵守平台的所有規則和政策。
+                            </label>
+                            <div class="invalid-feedback">
+                                您必須同意條款才能繼續。
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-house-fill me-2"></i>提交申請
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light">
+                    <small class="text-muted">
+                        <i class="bi bi-shield-check me-1"></i>我們會審核您的申請，並在1-2個工作日內通過電子郵件通知您結果。
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 表單驗證腳本
+(function() {
+    'use strict';
+    
+    var forms = document.querySelectorAll('.needs-validation');
+    
+    Array.prototype.slice.call(forms).forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+</script>
+{% endblock %} 

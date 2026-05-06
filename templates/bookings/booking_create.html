@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}確認預訂 - {{ property.title }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">確認您的預訂</h1>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">房源資訊</h5>
+                </div>
+                <div class="card-body">
+                    <h4>{{ property.title }}</h4>
+                    <p><i class="bi bi-geo-alt-fill"></i> {{ property.city }} {{ property.district }} {% if property.address %}{{ property.address }}{% endif %}</p>
+                    {% if property.images.exists %}
+                    <img src="{{ property.images.first.image.url }}" class="img-fluid rounded mb-3" alt="{{ property.title }}" style="max-height: 300px; width: 100%; object-fit: cover;">
+                    {% endif %}
+                    <p><strong>房東:</strong> {{ property.owner.username }}</p>
+                    <p><strong>類型:</strong> {{ property.get_property_type_display_custom }}</p>
+                    <p><strong>最大人數:</strong> {{ property.max_guests }} 人</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">預訂詳情</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if messages %}
+                        <div class="alert alert-danger">
+                            <ul class="list-unstyled mb-0">
+                                {% for message in messages %}
+                                <li>{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.check_in_date.id_for_label }}" class="form-label">{{ form.check_in_date.label }}</label>
+                            {{ form.check_in_date }}
+                            {% if form.check_in_date.errors %}
+                            <div class="invalid-feedback d-block">{{ form.check_in_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label for="{{ form.check_out_date.id_for_label }}" class="form-label">{{ form.check_out_date.label }}</label>
+                            {{ form.check_out_date }}
+                            {% if form.check_out_date.errors %}
+                            <div class="invalid-feedback d-block">{{ form.check_out_date.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label for="{{ form.guest_count.id_for_label }}" class="form-label">{{ form.guest_count.label }}</label>
+                            {{ form.guest_count }}
+                            {% if form.guest_count.errors %}
+                            <div class="invalid-feedback d-block">{{ form.guest_count.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- 可以在這裡添加價格計算顯示 -->
+                        <!-- 
+                        <p><strong>預計總價:</strong> NT$ XXXX </p>
+                        -->
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary w-100">提交預訂請求</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

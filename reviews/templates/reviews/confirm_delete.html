@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}確認刪除評論{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>確認刪除評論</h2>
+        </div>
+        <div class="card-body">
+            <p>您確定要刪除這條評論嗎？此操作無法撤銷。</p>
+            <p>評論內容：{{ review.comment }}</p>
+            <p>評分：{{ review.rating }}</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">確認刪除</button>
+                <a href="{% url 'review_detail' pk=review.pk %}" class="btn btn-secondary">取消</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

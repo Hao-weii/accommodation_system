@@ -1,0 +1,86 @@
+{% extends "admin/index.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- 歡迎信息 -->
+    <div class="welcome-card"
+        style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h2 style="color: #007bff; margin-bottom: 10px;">{% trans '歡迎使用共享住宿管理系統' %}</h2>
+        <p style="color: #6c757d;">今天是 {% now "Y年n月j日" %}</p>
+    </div>
+
+    <!-- 快速統計 -->
+    <div class="stats-grid"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+        {% for app in app_list %}
+        {% for model in app.models %}
+        {% if model.count %}
+        <div class="stats-card"
+            style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3 style="margin: 0 0 10px 0; color: #495057;">{{ model.name }}</h3>
+            <p style="font-size: 24px; margin: 0; color: #007bff;">{{ model.count }}</p>
+            <a href="{{ model.admin_url }}"
+                style="display: inline-block; margin-top: 10px; color: #007bff; text-decoration: none;">
+                {% trans '查看詳情' %} →
+            </a>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+    </div>
+
+    <!-- 應用列表 -->
+    <div class="app-list"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        {% for app in app_list %}
+        <div class="app-card"
+            style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <h3 style="color: #007bff; margin-bottom: 15px;">
+                {{ app.name }}
+            </h3>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                {% for model in app.models %}
+                <li style="margin-bottom: 10px;">
+                    {% if model.admin_url %}
+                    <a href="{{ model.admin_url }}"
+                        style="color: #495057; text-decoration: none; display: flex; justify-content: space-between; align-items: center; padding: 8px; border-radius: 4px; transition: background-color 0.2s;">
+                        <span>{{ model.name }}</span>
+                        <span style="color: #6c757d; font-size: 0.9em;">
+                            {% if model.add_url %}
+                            <a href="{{ model.add_url }}"
+                                style="color: #28a745; margin-left: 10px; text-decoration: none;">
+                                {% trans '新增' %}
+                            </a>
+                            {% endif %}
+                        </span>
+                    </a>
+                    {% else %}
+                    <span style="color: #6c757d;">{{ model.name }}</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .dashboard {
+        padding: 20px;
+    }
+
+    .app-card a:hover {
+        background-color: #f8f9fa;
+    }
+
+    @media (max-width: 768px) {
+
+        .stats-grid,
+        .app-list {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

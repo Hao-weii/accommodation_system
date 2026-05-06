@@ -1,0 +1,44 @@
+/* 全局圓形頭像樣式 */
+img[src*="avatar"],
+img[src*="avatars"],
+img[alt*="頭像"],
+img[alt*="Avatar"],
+#current-avatar,
+.avatar,
+.user-avatar,
+.avatar-image,
+.profile-image {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    aspect-ratio: 1/1 !important;
+}
+
+/* 頁面右上角用戶頭像 */
+.navbar .dropdown-toggle img,
+header img[src*="avatar"],
+.user-menu img {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+/* 個人資料頁面頭像 */
+.profile-section img[src*="avatar"],
+.avatar-container img,
+#current-avatar {
+    width: 150px !important;
+    height: 150px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 3px solid #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    display: block;
+}
+
+/* 裁剪預覽框 */
+#preview-box {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+} 

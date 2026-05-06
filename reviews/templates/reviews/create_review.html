@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}創建評價{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h2>創建評價</h2>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <h4>總體評分</h4>
+                    <div class="form-group">
+                        <label for="{{ form.rating.id_for_label }}">請選擇總體評分（1-5星）</label>
+                        <div class="rating-input">
+                            {% for i in "12345"|make_list %}
+                            <input type="radio" name="rating" value="{{ i }}" id="rating{{ i }}" required>
+                            <label for="rating{{ i }}" class="star">★</label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4>詳細評分（可選）</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="{{ form.cleanliness_rating.id_for_label }}">清潔度</label>
+                                <div class="rating-input">
+                                    {% for i in "12345"|make_list %}
+                                    <input type="radio" name="cleanliness_rating" value="{{ i }}" id="cleanliness{{ i }}">
+                                    <label for="cleanliness{{ i }}" class="star">★</label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="{{ form.communication_rating.id_for_label }}">溝通</label>
+                                <div class="rating-input">
+                                    {% for i in "12345"|make_list %}
+                                    <input type="radio" name="communication_rating" value="{{ i }}" id="communication{{ i }}">
+                                    <label for="communication{{ i }}" class="star">★</label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="{{ form.value_rating.id_for_label }}">性價比</label>
+                                <div class="rating-input">
+                                    {% for i in "12345"|make_list %}
+                                    <input type="radio" name="value_rating" value="{{ i }}" id="value{{ i }}">
+                                    <label for="value{{ i }}" class="star">★</label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="{{ form.accuracy_rating.id_for_label }}">準確度</label>
+                                <div class="rating-input">
+                                    {% for i in "12345"|make_list %}
+                                    <input type="radio" name="accuracy_rating" value="{{ i }}" id="accuracy{{ i }}">
+                                    <label for="accuracy{{ i }}" class="star">★</label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4>評價內容</h4>
+                    <div class="form-group">
+                        <label for="{{ form.comment.id_for_label }}">請詳細描述您的入住體驗</label>
+                        <textarea name="comment" class="form-control" rows="5" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">提交評價</button>
+                    <a href="{% url 'bookings:booking_detail' pk=booking.pk %}" class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating-input input {
+    display: none;
+}
+
+.rating-input label {
+    font-size: 24px;
+    color: #ddd;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.rating-input input:checked ~ label,
+.rating-input label:hover,
+.rating-input label:hover ~ label {
+    color: #ffd700;
+}
+
+.rating-input input:checked + label:hover,
+.rating-input input:checked ~ label:hover,
+.rating-input label:hover ~ input:checked ~ label,
+.rating-input input:checked ~ label:hover ~ label {
+    color: #ffd700;
+}
+</style>
+{% endblock %} 

@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ property.title }} - 共享住宿系統{% endblock %}
+
+{% block content %}
+<div class="container py-4 fade-in">
+    <!-- 面包屑导航 -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">首頁</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'properties:property_list' %}">房源列表</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ property.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <!-- 房源图片 -->
+        <div class="col-md-8 mb-4">
+            {% if property.images.all %}
+            <div id="propertyCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    {% for image in property.images.all %}
+                    <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="{{ forloop.counter0 }}"
+                        {% if forloop.first %}class="active" aria-current="true" {% endif %}
+                        aria-label="Slide {{ forloop.counter }}"></button>
+                    {% endfor %}
+                </div>
+                <div class="carousel-inner rounded">
+                    {% for image in property.images.all %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <img src="{{ image.image.url }}" class="d-block w-100"
+                            alt="{{ image.caption|default:property.title }}">
+                        {% if image.caption %}
+                        <div class="carousel-caption d-none d-md-block">
+                            <p>{{ image.caption }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">上一張</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">下一張</span>
+                </button>
+            </div>
+            {% else %}
+            <img src="{% static 'images/default-property.jpg' %}" class="img-fluid rounded" alt="{{ property.title }}">
+            {% endif %}
+        </div>
+
+        <!-- 预订卡片 -->
+        <div class="col-md-4">
+            <div class="card shadow-sm sticky-md-top" style="top: 1rem;">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        {% if property.rental_type == 'SHORT_TERM' %}
+                        NT$ {{ property.price_per_day }} / 晚
+                        {% else %}
+                        NT$ {{ property.price_per_month }} / 月
+                        {% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if property.status == 'AVAILABLE' %}
+                    <form action="{% url 'bookings:booking_create' property_pk=property.id %}" method="get">
+                        <input type="hidden" name="property_id" value="{{ property.id }}">
+                        <div class="mb-3">
+                            <label for="check_in_date" class="form-label">入住日期</label>
+                            <input type="date" class="form-control" id="check_in_date" name="check_in_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="check_out_date" class="form-label">退房日期</label>
+                            <input type="date" class="form-control" id="check_out_date" name="check_out_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="guests" class="form-label">入住人數</label>
+                            <select class="form-select" id="guests" name="guests">
+                                {% for i in "x"|rjust:property.max_guests %}
+                                <option value="{{ forloop.counter }}">{{ forloop.counter }}人</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">立即預訂</button>
+                    </form>
+                    {% elif property.status == 'RENTED' %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill"></i> 此房源已被租出
+                    </div>
+                    {% else %}
+                    <div class="alert alert-secondary">
+                        <i class="bi bi-info-circle-fill"></i> 此房源暫不可預訂
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 房源详情 -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="card-title mb-0">{{ property.title }}</h2>
+                        <span class="badge bg-light text-dark p-2">
+                            <i class="bi bi-house-fill"></i>
+                            {% if property.property_type == 'APARTMENT' %}
+                            公寓
+                            {% elif property.property_type == 'HOUSE' %}
+                            獨棟房屋
+                            {% elif property.property_type == 'ROOM' %}
+                            單間
+                            {% else %}
+                            其他類型
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="row g-3 text-center mb-4">
+                        <div class="col-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <div class="feature-text">{{ property.capacity }} 人可住</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-door-closed-fill"></i>
+                            </div>
+                            <div class="feature-text">{{ property.bedrooms }} 間臥室</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="feature-icon">
+                                <i class="bi bi-droplet-fill"></i>
+                            </div>
+                            <div class="feature-text">{{ property.bathrooms }} 間衛浴</div>
+                        </div>
+                    </div>
+
+                    <h4>房源描述</h4>
+                    <p class="property-description">{{ property.description|linebreaks }}</p>
+
+                    <h4>房源設施</h4>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                {% if property.has_wifi %}
+                                <li><i class="bi bi-wifi"></i> 無線網路</li>
+                                {% endif %}
+                                {% if property.has_kitchen %}
+                                <li><i class="bi bi-cup-hot"></i> 廚房</li>
+                                {% endif %}
+                                {% if property.has_air_conditioning %}
+                                <li><i class="bi bi-thermometer-snow"></i> 空調</li>
+                                {% endif %}
+                                {% if property.has_heating %}
+                                <li><i class="bi bi-thermometer-high"></i> 暖氣</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                {% if property.has_tv %}
+                                <li><i class="bi bi-tv"></i> 電視</li>
+                                {% endif %}
+                                {% if property.has_parking %}
+                                <li><i class="bi bi-p-square"></i> 停車位</li>
+                                {% endif %}
+                                {% if property.has_elevator %}
+                                <li><i class="bi bi-arrow-up-square"></i> 電梯</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4>位置資訊</h4>
+                    <p><i class="bi bi-geo-alt-fill"></i> {{ property.city }} {{ property.district }}
+                        {% if property.address %}
+                        {{ property.address }}
+                        {% endif %}
+                    </p>
+                    <div class="ratio ratio-16x9 mb-4">
+                        <iframe
+                            src="https://maps.google.com/maps?q={{ property.city }}+{{ property.district }}{% if property.address %}+{{ property.address }}{% endif %}&output=embed"
+                            allowfullscreen loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <hr>
+
+                    {% if property.amenities.all %}
+                    <div class="amenities mb-4">
+                        <h5>其他設施</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for amenity in property.amenities.all %}
+                            <span class="badge bg-light text-dark p-2">{{ amenity.name }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 关于房东 -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">關於房東</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        {% if property.owner.avatar %}
+                        <img src="{{ property.owner.avatar.url }}" alt="{{ property.owner.username }}"
+                            class="rounded-circle me-3" style="width: 64px; height: 64px; object-fit: cover;">
+                        {% else %}
+                        <img src="{% static 'images/default-avatar.jpg' %}" alt="{{ property.owner.username }}"
+                            class="rounded-circle me-3" style="width: 64px; height: 64px; object-fit: cover;">
+                        {% endif %}
+                        <div>
+                            <h5 class="mb-1">{{ property.owner.username }}</h5>
+                            <p class="text-muted mb-1">會員註冊日期：{{ property.owner.date_joined|date:"Y年m月d日" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 房源政策 -->
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">住宿須知</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="bi bi-clock"></i> 入住時間：15:00 後
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-clock-history"></i> 退房時間：11:00 前
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-people"></i> 最多 {{ property.max_guests }} 人入住
+                        </li>
+                        {% if property.rental_type == 'SHORT_TERM' %}
+                        <li class="mb-3">
+                            <i class="bi bi-currency-exchange"></i> 基本人數 {{ property.base_guests }} 人，每加1人加收 NT$
+                            {% if property.price_per_extra_guest %}
+                            {{ property.price_per_extra_guest }}
+                            {% else %}
+                            0
+                            {% endif %} / 晚
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 评价 -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">房客評價</h4>
+                    <a href="#" class="text-decoration-none">查看全部</a>
+                </div>
+                <div class="card-body">
+                    {% if property.reviews.all %}
+                    <div class="mb-3">
+                        <h5>
+                            <span class="badge bg-success">{{ property.reviews.all|length }} 則評價</span>
+                        </h5>
+                    </div>
+
+                    <div class="reviews">
+                        {% for review in property.reviews.all|slice:":3" %}
+                        <div class="review mb-3">
+                            <div class="d-flex align-items-center mb-2">
+                                {% if review.user.avatar %}
+                                <img src="{{ review.user.avatar.url }}" alt="{{ review.user.username }}"
+                                    class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;">
+                                {% else %}
+                                <img src="{% static 'images/default-avatar.jpg' %}" alt="{{ review.user.username }}"
+                                    class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;">
+                                {% endif %}
+                                <div>
+                                    <h6 class="mb-0">{{ review.user.username }}</h6>
+                                    <small class="text-muted">{{ review.created_at|date:"Y年m月" }}</small>
+                                </div>
+                            </div>
+                            <div class="stars mb-2">
+                                {% for i in "x"|rjust:review.rating %}
+                                <i class="bi bi-star-fill text-warning"></i>
+                                {% endfor %}
+                                {% with remaining=5|add:"-review.rating" %}
+                                {% for i in "x"|rjust:remaining %}
+                                <i class="bi bi-star text-warning"></i>
+                                {% endfor %}
+                                {% endwith %}
+                            </div>
+                            <p>{{ review.comment }}</p>
+                        </div>
+                        {% if not forloop.last %}
+                        <hr>{% endif %}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">尚無評價</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 日期选择器限制
+    document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        const checkInDate = document.getElementById('check_in_date');
+        const checkOutDate = document.getElementById('check_out_date');
+
+        if (checkInDate && checkOutDate) {
+            // 设置最小日期为今天
+            checkInDate.min = today.toISOString().split('T')[0];
+
+            // 入住日期变更时，更新退房日期的最小值
+            checkInDate.addEventListener('change', function () {
+                const selectedDate = new Date(this.value);
+                const nextDay = new Date(selectedDate);
+                nextDay.setDate(nextDay.getDate() + 1);
+
+                checkOutDate.min = nextDay.toISOString().split('T')[0];
+
+                // 如果当前选择的退房日期小于新的最小日期，更新它
+                if (new Date(checkOutDate.value) <= selectedDate) {
+                    checkOutDate.value = nextDay.toISOString().split('T')[0];
+                }
+            });
+
+            // 初始设置
+            checkInDate.value = today.toISOString().split('T')[0];
+            tomorrow.setDate(today.getDate() + 1);
+            checkOutDate.value = tomorrow.toISOString().split('T')[0];
+            checkOutDate.min = tomorrow.toISOString().split('T')[0];
+        }
+    });
+</script>
+{% endblock %}

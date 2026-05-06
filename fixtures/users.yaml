@@ -1,0 +1,111 @@
+﻿- model: users.user
+  pk: 1
+  fields:
+    password: pbkdf2_sha256$870000$tCvGD93S5ye8XmApbA8Z4j$QSH+em2z90HIEd6KLSMK2mK12EaA7ffF/Tx5OLqliu4=
+    last_login: null
+    is_superuser: true
+    username: demo_admin
+    first_name: Demo
+    last_name: Admin
+    email: demo_admin@example.com
+    is_staff: true
+    is_active: true
+    date_joined: 2026-05-06 00:00:00+00:00
+    phone: null
+    address: ''
+    bio: Demo administrator account for local development.
+    role: ADMIN
+    avatar: ''
+    credit_score: 100
+    is_verified: true
+    email_verified: true
+    phone_verified: false
+    email_verification_token: null
+    phone_verification_code: null
+    verification_token_created_at: null
+    oauth_provider: null
+    oauth_uid: null
+    api_token: null
+    api_token_expires_at: null
+    host_application_status: NONE
+    host_application_date: null
+    host_application_note: null
+    current_view: guest
+    created_at: 2026-05-06 00:00:00+00:00
+    updated_at: 2026-05-06 00:00:00+00:00
+    groups: []
+    user_permissions: []
+- model: users.user
+  pk: 2
+  fields:
+    password: pbkdf2_sha256$870000$VadEwYKvB9i9sZJYMff9tE$TbAGZ20C0aSlu6dMg7mum2unCFIcaYre5POKDzwH2/8=
+    last_login: null
+    is_superuser: false
+    username: demo_host
+    first_name: Demo
+    last_name: Host
+    email: demo_host@example.com
+    is_staff: false
+    is_active: true
+    date_joined: 2026-05-06 00:00:00+00:00
+    phone: null
+    address: ''
+    bio: Demo host account for showcasing property management.
+    role: HOST
+    avatar: ''
+    credit_score: 100
+    is_verified: true
+    email_verified: true
+    phone_verified: false
+    email_verification_token: null
+    phone_verification_code: null
+    verification_token_created_at: null
+    oauth_provider: null
+    oauth_uid: null
+    api_token: null
+    api_token_expires_at: null
+    host_application_status: APPROVED
+    host_application_date: 2026-05-06 00:00:00+00:00
+    host_application_note: Demo host account.
+    current_view: host
+    created_at: 2026-05-06 00:00:00+00:00
+    updated_at: 2026-05-06 00:00:00+00:00
+    groups: []
+    user_permissions: []
+- model: users.user
+  pk: 3
+  fields:
+    password: pbkdf2_sha256$870000$r3P4FKkYE7aIlRrVLbuvn9$MiObFmisA7AMqODEeMsEB/vBIuBF3yxHO93JZXSnyho=
+    last_login: null
+    is_superuser: false
+    username: demo_guest
+    first_name: Demo
+    last_name: Guest
+    email: demo_guest@example.com
+    is_staff: false
+    is_active: true
+    date_joined: 2026-05-06 00:00:00+00:00
+    phone: null
+    address: ''
+    bio: Demo guest account for browsing and booking flows.
+    role: GUEST
+    avatar: ''
+    credit_score: 100
+    is_verified: true
+    email_verified: true
+    phone_verified: false
+    email_verification_token: null
+    phone_verification_code: null
+    verification_token_created_at: null
+    oauth_provider: null
+    oauth_uid: null
+    api_token: null
+    api_token_expires_at: null
+    host_application_status: NONE
+    host_application_date: null
+    host_application_note: null
+    current_view: guest
+    created_at: 2026-05-06 00:00:00+00:00
+    updated_at: 2026-05-06 00:00:00+00:00
+    groups: []
+    user_permissions: []
